@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gradient – Pigmo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect x='7' y='4' width='34' height='40' rx='9'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='7' y='4' width='34' height='40' fill='%23fff'/%3E%3Crect x='7' y='4' width='11.34' height='25' fill='%23FF8A7A'/%3E%3Crect x='18.34' y='4' width='11.34' height='25' fill='%238FE3C0'/%3E%3Crect x='29.68' y='4' width='11.34' height='25' fill='%23B9A4FF'/%3E%3C/g%3E%3Crect x='7' y='4' width='34' height='40' rx='9' fill='none' stroke='%23E4E2F0' stroke-width='1.5'/%3E%3Crect x='17' y='34.5' width='14' height='3' rx='1.5' fill='%23D8D6E6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pigmo.css">
+<script src="assets/pigmo.js"></script>
+<style>
+.studio{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+.stage{padding:10px}
+.gbig{height:clamp(260px,40vw,440px);border-radius:20px;transition:background .3s}
+.flow{background-size:200% 200%!important;animation:pigmoFlow 12s ease-in-out infinite alternate}
+@keyframes pigmoFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.stage-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 8px 4px}
+.stage-foot p{margin:0;color:var(--muted);font-size:14px}
+.ctl{display:grid;gap:18px}
+.ctl-row{display:grid;gap:8px}
+.ctl-row .lbl{margin:0}
+.range{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.range input{flex:1;accent-color:var(--ink)}.range output{min-width:42px;text-align:right;color:var(--muted)}
+.range input:disabled{opacity:.35}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--ink)}
+.toggle small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.space-note{margin:0;color:var(--muted);font-size:13px}
+.stops{display:grid;gap:6px}
+.stop{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1.5px solid var(--line);border-radius:14px}
+.stop input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.stop i{width:26px;height:26px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.stop code{font:600 13px ui-monospace,Menlo,monospace;width:64px;flex:none}
+.stop input[type=range]{flex:1;min-width:0;accent-color:var(--ink)}
+.stop output{width:38px;text-align:right;font-size:13px;color:var(--muted)}
+.stop.off{opacity:.5}
+.out{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+.out .chips{margin-bottom:12px}
+.note{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);padding:10px 34px 10px 14px;border-radius:14px;font:700 15px "DM Sans",sans-serif;width:100%;cursor:pointer}
+.dl{display:grid;gap:12px}
+.dl-prev{border-radius:14px;margin:0 auto;max-width:100%;max-height:150px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
+.use{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:220px;text-align:center}
+.use .lbl{margin:0}
+.u-btn{border:0;border-radius:999px;padding:14px 26px;font:700 16px "DM Sans",sans-serif;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.u-txt{font:800 clamp(40px,5vw,58px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.u-card{width:100%;border:3px solid transparent;border-radius:20px;padding:18px;text-align:left}
+.u-card b{display:block;font:800 18px "Bricolage Grotesque",sans-serif}.u-card small{color:var(--muted)}
+.u-ph{width:96px;height:190px;border-radius:22px;border:5px solid #121118;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(12px,1.6vw,20px)}
+.var{padding:10px 10px 14px;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:10px;transition:transform var(--spring-smooth-dur) var(--spring-smooth),box-shadow .25s,background .3s,border-color .3s}
+.var:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px color-mix(in srgb,var(--ink) 55%,transparent)}
+.var div{height:130px;border-radius:18px}.var b{font:800 17px "Bricolage Grotesque",sans-serif;padding:0 6px}.var small{color:var(--muted);font-size:13px;padding:0 6px;margin-top:-8px}
+.cmp{display:grid;gap:14px}
+.cmp-row{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center}
+.cmp-row b{display:block;font:800 18px "Bricolage Grotesque",sans-serif}.cmp-row p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.cmp-bar{height:72px;border-radius:16px}
+@media (max-width:960px){.studio,.out{grid-template-columns:1fr}.uses{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cmp-row{grid-template-columns:1fr}.uses{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-nav="full">
+<main>
+  <header class="top"><a class="logo" href="welcome.html" data-page="welcome.html" aria-label="Pigmo welcome page"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="pigmoCardClip"><rect x="7" y="4" width="34" height="40" rx="9"/></clipPath></defs><g clip-path="url(#pigmoCardClip)"><rect x="7" y="4" width="34" height="40" fill="#fff"/><rect x="7" y="4" width="11.34" height="25" style="fill:var(--a0)"/><rect x="18.34" y="4" width="11.34" height="25" style="fill:var(--a2)"/><rect x="29.68" y="4" width="11.34" height="25" style="fill:var(--a4)"/></g><rect x="7" y="4" width="34" height="40" rx="9" fill="none" stroke="#E4E2F0" stroke-width="1.5"/><rect x="17" y="34.5" width="14" height="3" rx="1.5" fill="#D8D6E6"/></svg><span>Pigmo</span></a><button class="theme" id="theme" type="button"></button></header>
+  <div class="page-hero">
+    <h1>Gradient</h1>
+    <p class="lead">Turn your palette into a gradient. Choose the shape, the way colors blend, and which colors to include, then copy the CSS or download a wallpaper.</p>
+  </div>
+  <div id="palbar"></div>
+
+  <div class="studio">
+    <div class="tile stage">
+      <div class="gbig" id="gbig" role="img" aria-label="Gradient preview"></div>
+      <div class="stage-foot"><p id="gSummary"></p><div class="chips"><button class="btn" id="reverse" type="button"><i data-ico="swap"></i>Reverse</button><button class="btn" id="reshuffle" type="button" hidden><i data-ico="shuffle"></i>New mesh layout</button></div></div>
+    </div>
+    <div class="tile ctl">
+      <div class="ctl-row"><p class="lbl">Shape</p><div class="seg" id="gType" role="group" aria-label="Gradient shape"><button type="button" data-v="linear">Linear</button><button type="button" data-v="radial">Radial</button><button type="button" data-v="conic">Conic</button><button type="button" data-v="mesh">Mesh</button></div></div>
+      <label class="range" id="angleRow">Angle <input type="range" id="gAngle" min="0" max="360" value="90"><output id="gAngleOut">90°</output></label>
+      <div class="ctl-row"><p class="lbl">Blending</p><div class="seg" id="gSpace" role="group" aria-label="Blending method"><button type="button" data-v="srgb">Classic (sRGB)</button><button type="button" data-v="oklab">Even (OKLab)</button><button type="button" data-v="oklch">Vivid (OKLCH)</button></div><p class="space-note" id="spaceNote"></p></div>
+      <label class="toggle"><input type="checkbox" id="gEase"><span>Smooth easing<small>Softens the hard edges where colors meet</small></span></label>
+      <label class="toggle"><input type="checkbox" id="gAnim"><span>Animate<small>Slowly drifts, like the page background</small></span></label>
+      <div class="ctl-row"><p class="lbl">Colors and positions</p><div class="stops" id="stops"></div></div>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="tile">
+      <div class="tile-head"><h3>Code</h3></div>
+      <div class="chips" id="fmt" role="group" aria-label="Code format"></div>
+      <pre class="code" id="code"></pre>
+      <p class="note" id="codeNote"></p>
+      <button class="btn primary" id="copyCode" type="button"><i data-ico="copy"></i>Copy code</button>
+    </div>
+    <div class="tile dl">
+      <div class="tile-head"><h3>Download as image</h3></div>
+      <select class="sel" id="size" aria-label="Image size">
+        <option value="2560x1440">Desktop wallpaper · 2560 × 1440</option>
+        <option value="1920x1080">Laptop / slides · 1920 × 1080</option>
+        <option value="1179x2556">Phone wallpaper · 1179 × 2556</option>
+        <option value="1080x1080">Square post · 1080 × 1080</option>
+        <option value="1080x1920">Story · 1080 × 1920</option>
+        <option value="1500x500">Header banner · 1500 × 500</option>
+      </select>
+      <canvas class="dl-prev" id="dlPrev"></canvas>
+      <button class="btn primary" id="dlBtn" type="button"><i data-ico="download"></i>Download PNG</button>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="useTitle">
+    <div class="sec-head"><div><h2 id="useTitle">In use</h2><p>The same gradient as a button, headline, card border and phone wallpaper.</p></div></div>
+    <div class="uses">
+      <div class="tile use"><button class="u-btn" id="uBtn" type="button">Get started</button><p class="lbl">Button</p></div>
+      <div class="tile use"><span class="u-txt" id="uTxt">Hello</span><p class="lbl">Headline text</p></div>
+      <div class="tile use"><div class="u-card" id="uCard"><b>Pro plan</b><small>Everything in Free, plus more.</small></div><p class="lbl">Card border</p></div>
+      <div class="tile use"><div class="u-ph" id="uPh"></div><p class="lbl">Phone wallpaper</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cmpTitle">
+    <div class="sec-head"><div><h2 id="cmpTitle">How blending changes things</h2><p>The same colors blended three ways. The difference shows most between colors that sit far apart on the color wheel.</p></div></div>
+    <div class="tile cmp" id="cmp"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="varTitle">
+    <div class="sec-head"><div><h2 id="varTitle">Variations</h2><p>Ready-made styles using your colors. Click one to load it into the editor.</p></div></div>
+    <div class="vars" id="vars"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var rnd=SW.rnd,mix=SW.mix,rgb=SW.rgb,lum=SW.lum,onColor=SW.onColor;
+SW.initChrome();
+var colors=SW.getPalette();SW.setPalette(colors);
+var g={type:'linear',angle:90,space:'oklab',ease:false,anim:false,stops:[],mesh:[]},fmt='css';
+var SPACE_NOTES={
+  srgb:'Mixes the raw red, green and blue values. Familiar, but the middle between opposite colors can turn gray or muddy.',
+  oklab:'Mixes by how people see lightness and color, so midpoints stay clean and brightness changes evenly. A good default.',
+  oklch:'Travels around the color wheel instead of through the middle, so in-between colors stay vivid. It can add hues you did not pick.'
+};
+function initStops(){
+  var n=colors.length;
+  g.stops=colors.map(function(c,i){return {c:c,pos:Math.round(i/(n-1)*100),on:true}});
+  newMesh();
+}
+function newMesh(){g.mesh=colors.map(function(){return {x:Math.round(rnd(0,100)),y:Math.round(rnd(0,100))}})}
+var drawBar=SW.mountPalBar($('palbar'),function(){return colors},function(c){colors=c;SW.setPalette(c);initStops();render();renderVars()});
+
+/* ---------- building the gradient ---------- */
+function active(cfg){
+  var s=cfg.stops.filter(function(x){return x.on}).sort(function(a,b){return a.pos-b.pos});
+  if(!s.length)s=[cfg.stops[0]];
+  if(s.length===1)s=[{c:s[0].c,pos:0},{c:s[0].c,pos:100}];
+  return s;
+}
+function eased(cfg){
+  var s=active(cfg);if(!cfg.ease)return s;
+  var out=[];
+  for(var i=0;i<s.length-1;i++)for(var k=0;k<6;k++){var t=k/6,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;out.push({c:mix(s[i].c,s[i+1].c,e,cfg.space),pos:s[i].pos+(s[i+1].pos-s[i].pos)*t})}
+  out.push(s[s.length-1]);return out;
+}
+function str(list,scale){return list.map(function(s){return s.c+' '+Math.round(s.pos*scale*10)/10+'%'}).join(', ')}
+function build(cfg){
+  var interp=cfg.space==='srgb'?'':' in '+cfg.space,list=eased(cfg);
+  if(cfg.type==='mesh'){
+    var on=cfg.stops.map(function(s,i){return {c:s.c,on:s.on,p:cfg.mesh[i]||{x:50,y:50}}}).filter(function(s){return s.on});
+    if(!on.length)on=[{c:cfg.stops[0].c,p:{x:50,y:50}}];
+    var base=on.slice().sort(function(a,b){return lum(b.c)-lum(a.c)})[0];
+    var layers=on.filter(function(s){return s!==base}).map(function(s){return 'radial-gradient(at '+s.p.x+'% '+s.p.y+'%, '+s.c+' 0px, transparent 55%)'});
+    return {layers:layers.concat('linear-gradient('+base.c+', '+base.c+')'),mesh:true,base:base.c,image:layers.join(', ')};
+  }
+  var img;
+  if(cfg.type==='radial')img='radial-gradient(circle at center'+interp+', '+str(list,1)+')';
+  else if(cfg.type==='conic')img='conic-gradient(from '+cfg.angle+'deg at center'+interp+', '+str(list,.9)+', '+list[0].c+' 100%)';
+  else img='linear-gradient('+cfg.angle+'deg'+interp+', '+str(list,1)+')';
+  return {layers:[img],image:img,fallback:interp?img.replace(interp,''):null};
+}
+function paint(el,b){el.style.backgroundImage=b.layers.join(', ')}
+function codeFor(b){
+  var decl=[];
+  if(b.mesh){decl.push('background-color: '+b.base+';','background-image:\n    '+b.image.split('), ').join('),\n    ')+';')}
+  else{if(b.fallback)decl.push('background: '+b.fallback+'; /* fallback for older browsers */');decl.push('background: '+b.image+';')}
+  if(g.anim)decl.push('background-size: 200% 200%;','animation: pigmo-flow 12s ease-in-out infinite alternate;');
+  if(fmt==='tw'){
+    var v=b.mesh?'[background:'+b.image+',_'+b.base+']':'bg-['+b.image+']';
+    return 'class="'+v.replace(/, /g,',').replace(/ /g,'_')+'"';
+  }
+  return '.gradient {\n  '+decl.join('\n  ')+'\n}'+(g.anim?'\n\n@keyframes pigmo-flow {\n  from { background-position: 0% 50%; }\n  to { background-position: 100% 50%; }\n}':'');
+}
+
+/* ---------- canvas export ---------- */
+function drawTo(cv,W,H,cfg){
+  cv.width=W;cv.height=H;
+  var x=cv.getContext('2d'),b=build(cfg),cx=W/2,cy=H/2;
+  if(b.mesh){
+    x.fillStyle=b.base;x.fillRect(0,0,W,H);
+    cfg.stops.forEach(function(s,i){
+      if(!s.on||s.c===b.base)return;
+      var p=cfg.mesh[i],px=p.x/100*W,py=p.y/100*H,rx=Math.max(px,W-px)*Math.SQRT2,ry=Math.max(py,H-py)*Math.SQRT2,c=rgb(s.c);
+      x.save();x.translate(px,py);x.scale(rx,ry);
+      var gr=x.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,s.c);gr.addColorStop(.55,'rgba('+c.join(',')+',0)');
+      x.fillStyle=gr;x.fillRect(-px/rx,-py/ry,W/rx,H/ry);x.restore();
+    });
+    return;
+  }
+  var s=eased(cfg),dense=[];
+  for(var i=0;i<s.length-1;i++)for(var k=0;k<8;k++)dense.push({c:mix(s[i].c,s[i+1].c,k/8,cfg.space),pos:s[i].pos+(s[i+1].pos-s[i].pos)*k/8});
+  dense.push(s[s.length-1]);
+  var gr,a=cfg.angle*Math.PI/180;
+  if(cfg.type==='radial')gr=x.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(cx,cy));
+  else if(cfg.type==='conic'&&x.createConicGradient){gr=x.createConicGradient(a-Math.PI/2,cx,cy);dense=dense.map(function(d){return {c:d.c,pos:d.pos*.9}}).concat({c:dense[0].c,pos:100})}
+  else{var dx=Math.sin(a),dy=-Math.cos(a),len=Math.abs(W*dx)+Math.abs(H*dy);gr=x.createLinearGradient(cx-dx*len/2,cy-dy*len/2,cx+dx*len/2,cy+dy*len/2)}
+  dense.forEach(function(d){gr.addColorStop(Math.min(1,Math.max(0,d.pos/100)),d.c)});
+  x.fillStyle=gr;x.fillRect(0,0,W,H);
+}
+function sizeVal(){var p=$('size').value.split('x');return [+p[0],+p[1]]}
+function drawPreview(){var s=sizeVal(),k=300/Math.max(s[0],s[1]);drawTo($('dlPrev'),Math.round(s[0]*k),Math.round(s[1]*k),g)}
+
+/* ---------- UI ---------- */
+function segs(id,val){[].forEach.call($(id).querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===val)})}
+function renderStops(){
+  var box=$('stops');box.textContent='';
+  g.stops.forEach(function(s,i){
+    var row=document.createElement('div');row.className='stop'+(s.on?'':' off');
+    row.innerHTML='<input type="checkbox" aria-label="Include '+s.c+'"'+(s.on?' checked':'')+'><i style="background:'+s.c+'"></i><code>'+s.c+'</code><input type="range" min="0" max="100" value="'+s.pos+'" aria-label="Position of '+s.c+'"'+(g.type==='mesh'?' disabled':'')+'><output>'+s.pos+'%</output>';
+    var cb=row.querySelector('input[type=checkbox]'),rg=row.querySelector('input[type=range]');
+    cb.onchange=function(){if(!cb.checked&&g.stops.filter(function(x){return x.on}).length<=2){cb.checked=true;SW.toast('Keep at least two colors');return}s.on=cb.checked;row.classList.toggle('off',!s.on);render(true)};
+    rg.oninput=function(){s.pos=+rg.value;row.querySelector('output').textContent=s.pos+'%';render(true)};
+    box.appendChild(row);
+  });
+}
+function render(keepStops){
+  drawBar();
+  var b=build(g),big=$('gbig');
+  paint(big,b);big.classList.toggle('flow',g.anim);
+  segs('gType',g.type);segs('gSpace',g.space);
+  $('gAngle').value=g.angle;$('gAngleOut').textContent=g.angle+'°';$('gAngle').disabled=g.type==='radial'||g.type==='mesh';
+  $('spaceNote').textContent=g.type==='mesh'?'Mesh gradients layer soft blobs of each color, so the blending choice does not apply.':SPACE_NOTES[g.space];
+  $('gEase').checked=g.ease;$('gAnim').checked=g.anim;$('reshuffle').hidden=g.type!=='mesh';
+  var n=g.stops.filter(function(s){return s.on}).length;
+  $('gSummary').textContent=n+' colors · '+{linear:'Linear',radial:'Radial',conic:'Conic',mesh:'Mesh'}[g.type]+(g.type==='mesh'?'':' · '+{srgb:'classic',oklab:'even',oklch:'vivid'}[g.space]+' blending')+(g.ease?' · eased':'');
+  if(!keepStops)renderStops();
+  [].forEach.call($('fmt').children,function(c){c.setAttribute('aria-pressed',c.getAttribute('data-v')===fmt)});
+  $('code').textContent=codeFor(b);
+  $('codeNote').textContent=fmt==='tw'?'Paste into any element with Tailwind CSS v3.3 or newer.'+(g.anim?' Animation is not included in the class, so use the CSS tab for that.':''):(b.fallback?'The “in '+g.space+'” blending needs a 2023 or newer browser. The first line is a fallback for older ones.':'Works in every modern browser.');
+  var mid=g.stops.filter(function(s){return s.on});mid=mid[Math.floor(mid.length/2)]||g.stops[0];
+  paint($('uBtn'),b);$('uBtn').style.color=onColor(mid.c);
+  paint($('uTxt'),b);paint($('uPh'),b);
+  $('uCard').style.background='linear-gradient(var(--surface),var(--surface)) padding-box, '+b.layers.map(function(l){return l+' border-box'}).join(', ');
+  drawPreview();renderCompare();
+}
+function renderCompare(){
+  var box=$('cmp');box.textContent='';
+  [['srgb','Classic (sRGB)'],['oklab','Even (OKLab)'],['oklch','Vivid (OKLCH)']].forEach(function(s){
+    var cfg={type:'linear',angle:90,space:s[0],ease:false,stops:g.stops,mesh:g.mesh},row=document.createElement('div');row.className='cmp-row';
+    row.innerHTML='<div><b>'+s[1]+'</b><p>'+SPACE_NOTES[s[0]]+'</p></div><div class="cmp-bar"></div><button class="btn" type="button">Use this</button>';
+    paint(row.querySelector('.cmp-bar'),build(cfg));
+    row.querySelector('button').onclick=function(){g.space=s[0];if(g.type==='mesh')g.type='linear';render();window.scrollTo({top:0,behavior:'smooth'});SW.toast(s[1]+' blending')};
+    box.appendChild(row);
+  });
+}
+var VARS=[
+  {n:'Soft fade',d:'Diagonal, eased, even blending',m:{type:'linear',angle:135,space:'oklab',ease:true}},
+  {n:'Vivid sweep',d:'Left to right through the color wheel',m:{type:'linear',angle:90,space:'oklch',ease:false}},
+  {n:'Sunset',d:'Top to bottom, eased',m:{type:'linear',angle:180,space:'oklab',ease:true}},
+  {n:'Glow',d:'Radiates from the center',m:{type:'radial',space:'oklab',ease:true}},
+  {n:'Color wheel',d:'Spins around the middle',m:{type:'conic',angle:0,space:'oklch',ease:false}},
+  {n:'Mesh blur',d:'Soft blobs of color',m:{type:'mesh'}},
+  {n:'Two-tone',d:'Just your first and last color',m:{type:'linear',angle:160,space:'oklab',ease:true,two:true}},
+  {n:'Reversed',d:'Same gradient, other way round',m:{reverse:true}}
+];
+function cfgFrom(m){
+  var c={type:g.type,angle:g.angle,space:g.space,ease:g.ease,anim:g.anim,mesh:g.mesh,stops:g.stops.map(function(s){return {c:s.c,pos:s.pos,on:s.on}})};
+  Object.keys(m).forEach(function(k){if(k!=='two'&&k!=='reverse')c[k]=m[k]});
+  if(m.two)c.stops.forEach(function(s,i){s.on=i===0||i===c.stops.length-1});
+  if(m.reverse){var cs=c.stops.map(function(s){return s.c}).reverse();c.stops.forEach(function(s,i){s.c=cs[i]})}
+  return c;
+}
+function renderVars(){
+  var box=$('vars');box.textContent='';
+  VARS.forEach(function(v){
+    var cfg=cfgFrom(v.m),b=document.createElement('button');b.type='button';b.className='tile var';
+    b.innerHTML='<div></div><b>'+v.n+'</b><small>'+v.d+'</small>';paint(b.querySelector('div'),build(cfg));
+    b.onclick=function(){var c=cfgFrom(v.m);g.type=c.type;g.angle=c.angle;g.space=c.space;g.ease=c.ease;g.stops=c.stops;render();renderVars();window.scrollTo({top:0,behavior:'smooth'});SW.toast(v.n+' loaded')};
+    box.appendChild(b);
+  });
+}
+[['css','CSS'],['tw','Tailwind class']].forEach(function(f){var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=f[1];c.setAttribute('data-v',f[0]);c.onclick=function(){fmt=f[0];render(true)};$('fmt').appendChild(c)});
+[].forEach.call($('gType').querySelectorAll('button'),function(b){b.onclick=function(){g.type=b.getAttribute('data-v');render()}});
+[].forEach.call($('gSpace').querySelectorAll('button'),function(b){b.onclick=function(){g.space=b.getAttribute('data-v');if(g.type==='mesh')g.type='linear';render(true);renderVars()}});
+$('gAngle').oninput=function(e){g.angle=+e.target.value;render(true)};
+$('gEase').onchange=function(e){g.ease=e.target.checked;render(true);renderVars()};
+$('gAnim').onchange=function(e){g.anim=e.target.checked;render(true)};
+$('reverse').onclick=function(){var cs=g.stops.map(function(s){return s.c}).reverse();g.stops.forEach(function(s,i){s.c=cs[i]});render();renderVars()};
+$('reshuffle').onclick=function(){newMesh();render(true);renderVars()};
+$('copyCode').onclick=function(){SW.copy($('code').textContent,'Code copied')};
+$('size').onchange=drawPreview;
+$('dlBtn').onclick=function(){var s=sizeVal(),cv=document.createElement('canvas');drawTo(cv,s[0],s[1],g);cv.toBlob(function(b){SW.download('pigmo-gradient-'+s[0]+'x'+s[1]+'.png',b);SW.toast('Image downloaded')})};
+initStops();render();renderVars();
+})();
+</script>
+</body>
+</html>

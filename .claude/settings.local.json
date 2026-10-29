@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"/private/tmp/claude-501/-Users-macbookpro-Desktop-swatchy/8d55e94e-07b6-4fbc-bcef-57c9d6d81589/\" 2>&1 *)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --virtual-time-budget=2500 --screenshot=/private/tmp/claude-501/-Users-macbookpro-Desktop-swatchy/8d55e94e-07b6-4fbc-bcef-57c9d6d81589/scratchpad/logo-preview.png --window-size=1000,700 file:///private/tmp/claude-501/-Users-macbookpro-Desktop-swatchy/8d55e94e-07b6-4fbc-bcef-57c9d6d81589/scratchpad/logo-preview.html)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --virtual-time-budget=3000 --screenshot=/private/tmp/claude-501/-Users-macbookpro-Desktop-swatchy/8d55e94e-07b6-4fbc-bcef-57c9d6d81589/scratchpad/logo-preview2.png --window-size=1000,500 file:///private/tmp/claude-501/-Users-macbookpro-Desktop-swatchy/8d55e94e-07b6-4fbc-bcef-57c9d6d81589/scratchpad/logo-preview.html)"
+    ]
+  }
+}

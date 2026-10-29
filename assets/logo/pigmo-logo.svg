@@ -1,0 +1,14 @@
+<svg viewBox="0 0 210 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pigmo">
+  <g transform="translate(2,8)">
+    <defs><clipPath id="cardclip"><rect x="7" y="4" width="34" height="40" rx="9"/></clipPath></defs>
+    <g clip-path="url(#cardclip)">
+      <rect x="7" y="4" width="34" height="40" fill="#fff"/>
+      <rect x="7" y="4" width="11.34" height="25" fill="#FF8A7A"/>
+      <rect x="18.34" y="4" width="11.34" height="25" fill="#8FE3C0"/>
+      <rect x="29.68" y="4" width="11.34" height="25" fill="#B9A4FF"/>
+    </g>
+    <rect x="7" y="4" width="34" height="40" rx="9" fill="none" stroke="#E4E2F0" stroke-width="1.5"/>
+    <rect x="17" y="34.5" width="14" height="3" rx="1.5" fill="#D8D6E6"/>
+  </g>
+  <text x="58" y="38" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="-0.6" fill="#25243A">Pigmo</text>
+</svg>

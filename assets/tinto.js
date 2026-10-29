@@ -1,8 +1,10 @@
-/* Shared Pigmo code: color math, names, viewing conditions, palette state, header and menu */
+/* Shared Tinto code: color math, names, viewing conditions, palette state, header and menu */
 (function(){
 var SW=window.SW={};
 var root=document.documentElement;
-try{var th=localStorage.getItem('pigmo-theme');if(th)root.setAttribute('data-theme',th)}catch(e){}
+/* the app used to be called Pigmo: carry saved palettes, theme and last palette over to the new keys once */
+try{['saved','theme','last'].forEach(function(k){var v=localStorage.getItem('pigmo-'+k);if(v!==null){if(localStorage.getItem('tinto-'+k)===null)localStorage.setItem('tinto-'+k,v);localStorage.removeItem('pigmo-'+k)}})}catch(e){}
+try{var th=localStorage.getItem('tinto-theme');if(th)root.setAttribute('data-theme',th)}catch(e){}
 
 /* ---------- motion: Apple-style springs ----------
    Springs are described the way Apple does: damping ratio (1 = no overshoot, <1 = bounce)
@@ -210,21 +212,21 @@ function valid(a){return Array.isArray(a)&&[3,5,8].indexOf(a.length)>-1&&a.every
 SW.readHash=function(){var m=location.hash.slice(1).split('-').map(function(x){return '#'+x.toUpperCase()});return valid(m)?m:null};
 SW.getPalette=function(){
   var h=SW.readHash();if(h)return h;
-  try{var s=JSON.parse(localStorage.getItem('pigmo-last'));if(valid(s))return s}catch(e){}
+  try{var s=JSON.parse(localStorage.getItem('tinto-last'));if(valid(s))return s}catch(e){}
   return DEFAULT.slice();
 };
 SW.setPalette=function(c){
   try{history.replaceState(null,'','#'+c.map(function(x){return x.slice(1)}).join('-'))}catch(e){}
-  try{localStorage.setItem('pigmo-last',JSON.stringify(c))}catch(e){}
+  try{localStorage.setItem('tinto-last',JSON.stringify(c))}catch(e){}
   for(var k=0;k<5;k++)root.style.setProperty('--a'+k,c[k%c.length]);
   SW.syncLinks();
   if(SW.ready)SW.waveMark();
 };
-/* the wordmark: its five letters ripple through the current palette when it changes */
-function marks(){return document.querySelectorAll('.wm')}
+/* the logo: the drop drips and the five letters ripple through the current palette when it changes */
+function marks(){return document.querySelectorAll('.logo')}
 function wave(m){m.classList.remove('wave');void m.offsetWidth;m.classList.add('wave')}
 function initMark(){
-  try{if(!sessionStorage.getItem('pigmo-waved')){sessionStorage.setItem('pigmo-waved','1');[].forEach.call(marks(),wave)}}catch(e){}
+  try{if(!sessionStorage.getItem('tinto-waved')){sessionStorage.setItem('tinto-waved','1');[].forEach.call(marks(),wave)}}catch(e){}
 }
 SW.waveMark=function(){[].forEach.call(marks(),wave)};
 SW.syncLinks=function(){
@@ -314,8 +316,8 @@ SW.go=new URLSearchParams(location.search).get('go');
 /* theme: light, dark or auto (follow the system). The change spreads out from whatever triggered it */
 SW.setTheme=function(mode,fromEl){
   function apply(){
-    if(mode==='auto'){root.removeAttribute('data-theme');try{localStorage.removeItem('pigmo-theme')}catch(e){}}
-    else{root.setAttribute('data-theme',mode);try{localStorage.setItem('pigmo-theme',mode)}catch(e){}}
+    if(mode==='auto'){root.removeAttribute('data-theme');try{localStorage.removeItem('tinto-theme')}catch(e){}}
+    else{root.setAttribute('data-theme',mode);try{localStorage.setItem('tinto-theme',mode)}catch(e){}}
     SW._themeLabel();
   }
   if(!document.startViewTransition||reduceMotion.matches||!fromEl){apply();return}
@@ -345,16 +347,16 @@ var FOOT=[
   ['Tools',[['Palette maker','index.html'],['Extract colors from a photo','index.html?go=bento'],['See it in action','preview.html'],['Gradient maker','gradient.html'],['Contrast checker','contrast.html']]],
   ['Discover',[['Palette ideas','index.html?go=ideaTitle'],['Matches for your palette','index.html?go=matchTitle'],['Real-world conditions','preview.html?go=realTitle'],['Blending compared','gradient.html?go=cmpTitle'],['Best pairs in your palette','contrast.html?go=bestTitle']]],
   ['Help',[['Keyboard shortcuts','index.html?go=keys'],['Export your palette','index.html?go=export'],['Suggested contrast fixes','contrast.html?go=fixTitle'],['Download a wallpaper','gradient.html?go=dlBtn']]],
-  ['Pigmo',[['Welcome tour','welcome.html'],['What Pigmo can do','welcome.html?go=features'],['Your privacy','welcome.html?go=privacy']]]
+  ['Tinto',[['Welcome tour','welcome.html'],['What Tinto can do','welcome.html?go=features'],['Your privacy','welcome.html?go=privacy']]]
 ];
 function mountFooter(){
   var main=document.querySelector('main');if(!main||document.querySelector('.foot'))return;
   var f=document.createElement('footer');f.className='foot';f.setAttribute('data-reveal','');
-  var logo=document.querySelector('.logo .wm');
-  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Pigmo welcome page">'+(logo?logo.outerHTML:'Pigmo')+'</a>'+
+  var logo=document.querySelector('.top .logo');
+  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Tinto welcome page">'+(logo?logo.innerHTML:'TINTO')+'</a>'+
     '<p>Palettes from your photos, tested for real life: sunlight, night screens, print and every kind of eyes.</p></div>'+
     FOOT.map(function(col){return '<nav aria-label="'+col[0]+'"><h4>'+col[0]+'</h4><ul>'+col[1].map(function(l){return '<li><a data-page="'+l[1]+'" href="'+l[1]+'">'+l[0]+'</a></li>'}).join('')+'</ul></nav>'}).join('')+'</div>'+
-    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' Pigmo. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+
+    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' Tinto. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+
     '<div class="foot-tools"><div class="seg" id="footTheme" role="group" aria-label="Appearance"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>'+
     '<button class="btn" type="button" id="toTop">'+I.apply+'Back to top</button></div></div>';
   main.appendChild(f);

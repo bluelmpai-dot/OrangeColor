@@ -3,32 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Color Palette Generator from Photos – Pigmo</title>
+<title>Color Palette Generator from Photos – Tinto</title>
 <meta name="description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<link rel="canonical" href="https://pigmo-color-palette.netlify.app/">
+<link rel="canonical" href="https://tinto-color-palette.netlify.app/">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pigmo">
-<meta property="og:title" content="Color Palette Generator from Photos – Pigmo">
+<meta property="og:site_name" content="Tinto">
+<meta property="og:title" content="Color Palette Generator from Photos – Tinto">
 <meta property="og:description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<meta property="og:url" content="https://pigmo-color-palette.netlify.app/">
-<meta property="og:image" content="https://pigmo-color-palette.netlify.app/assets/og-image.png">
+<meta property="og:url" content="https://tinto-color-palette.netlify.app/">
+<meta property="og:image" content="https://tinto-color-palette.netlify.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pigmo – Every photo has a palette.">
+<meta property="og:image:alt" content="Tinto – Every photo has a palette.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Color Palette Generator from Photos – Pigmo">
+<meta name="twitter:title" content="Color Palette Generator from Photos – Tinto">
 <meta name="twitter:description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<meta name="twitter:image" content="https://pigmo-color-palette.netlify.app/assets/og-image.png">
+<meta name="twitter:image" content="https://tinto-color-palette.netlify.app/assets/og-image.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/tinto-symbol.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/pigmo.css">
-<script src="assets/pigmo.js"></script>
-<script>/* a new visit starts on the welcome page; shared palette links and in-app navigation go straight to the app */try{if(!location.hash&&!location.search&&!sessionStorage.getItem('pigmo-session'))location.replace('welcome.html')}catch(e){}</script>
+<link rel="stylesheet" href="assets/tinto.css">
+<script src="assets/tinto.js"></script>
+<script>/* a new visit starts on the welcome page; shared palette links and in-app navigation go straight to the app */try{if(!location.hash&&!location.search&&!sessionStorage.getItem('tinto-session'))location.replace('welcome.html')}catch(e){}</script>
 <style>
 .cb-protan{filter:url(#cb-protan)}.cb-deutan{filter:url(#cb-deutan)}.cb-tritan{filter:url(#cb-tritan)}.cb-achroma{filter:url(#cb-achroma)}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(clamp(128px,15vh,200px),auto);gap:clamp(12px,1.6vw,20px)}
@@ -188,7 +189,7 @@ input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border
 <filter id="cb-achroma" color-interpolation-filters="sRGB"><feColorMatrix values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/></filter>
 </defs></svg>
 <main id="main">
-  <header class="top"><a class="logo" href="welcome.html" data-page="welcome.html" aria-label="Pigmo welcome page"><span class="wm" aria-hidden="true"><i style="--i:0;--c:var(--a0)">P</i><i style="--i:1;--c:var(--a1)">I</i><i style="--i:2;--c:var(--a2)">G</i><i style="--i:3;--c:var(--a3)">M</i><i style="--i:4;--c:var(--a4)">O</i></span></a><button class="theme" id="random" type="button" aria-label="Surprise me: shuffle the palette" title="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button><button class="theme" id="theme" type="button"></button></header>
+  <header class="top"><a class="logo" href="welcome.html" data-page="welcome.html" aria-label="Tinto welcome page"><svg class="pd" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="pd-m"><rect width="48" height="48" fill="#fff"/><path d="M13.2 30a8 8 0 0 0 5.6 8 1.7 1.7 0 0 1-1 3.2A11.3 11.3 0 0 1 9.9 30a1.7 1.7 0 0 1 3.3 0Z" fill="#000"/></mask></defs><path class="pd-drop" d="M21 4C15.6 11.6 6.5 19.6 6.5 30a14.5 14.5 0 0 0 29 0C35.5 19.6 26.4 11.6 21 4Z" fill="currentColor" mask="url(#pd-m)"/><circle class="pd-dot" cx="36.6" cy="12.6" r="4.1" fill="currentColor"/></svg><span class="wm" aria-hidden="true"><i style="--i:0;--c:var(--a0)">T</i><i style="--i:1;--c:var(--a1)">I</i><i style="--i:2;--c:var(--a2)">N</i><i style="--i:3;--c:var(--a3)">T</i><i style="--i:4;--c:var(--a4)">O</i></span></a><button class="theme" id="random" type="button" aria-label="Surprise me: shuffle the palette" title="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button><button class="theme" id="theme" type="button"></button></header>
   <div class="bento" id="bento">
     <section class="tile title">
       <div>
@@ -454,7 +455,7 @@ function exportCode(){
   if(exFmt==='scss')return line(function(n,c){return '$'+n+': '+c+';'});
   if(exFmt==='tw4')return '/* your main CSS file */\n@theme {\n'+line(function(n,c){return '  --color-'+n+': '+c+';'})+'\n}';
   if(exFmt==='tw3')return '// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n'+line(function(n,c){return "        '"+n+"': '"+c+"',"})+'\n      }\n    }\n  }\n};';
-  return JSON.stringify({name:'Pigmo palette',colors:colors.map(function(c){return {name:colorName(c),hex:c,rgb:rgb(c)}})},null,2);
+  return JSON.stringify({name:'Tinto palette',colors:colors.map(function(c){return {name:colorName(c),hex:c,rgb:rgb(c)}})},null,2);
 }
 function renderExport(){
   var box=$('exFmt');box.textContent='';
@@ -470,8 +471,8 @@ function png(){
     var fit=function(t,size,weight,color,y){x.font=weight+' '+size+'px "DM Sans", sans-serif';while(x.measureText(t).width>bw-6&&size>12){size--;x.font=weight+' '+size+'px "DM Sans", sans-serif'}x.fillStyle=color;x.fillText(t,X+2,y)};
     fit(c,32,700,'#1E1D2B',pad+bh+52);fit(colorName(c),22,500,'#6B6A80',pad+bh+86);
   });
-  x.font='700 20px "DM Sans", sans-serif';x.fillStyle='#9A99AE';x.textAlign='right';x.fillText('Made with Pigmo',W-pad,H-36);
-  cv.toBlob(function(b){download('pigmo-palette.png',b);toast('PNG downloaded')});
+  x.font='700 20px "DM Sans", sans-serif';x.fillStyle='#9A99AE';x.textAlign='right';x.fillText('Made with Tinto',W-pad,H-36);
+  cv.toBlob(function(b){download('tinto-palette.png',b);toast('PNG downloaded')});
 }
 function ase(){
   var blocks=colors.map(function(c){var nm=colorName(c);return {c:c,nm:nm,len:2+(nm.length+1)*2+4+12+2}});
@@ -490,12 +491,12 @@ function ase(){
 $('exportBtn').onclick=openExport;
 $('exCopy').onclick=function(){copy(exportCode(),'Code copied')};
 $('exPng').onclick=png;
-$('exAse').onclick=function(){download('pigmo-palette.ase',new Blob([ase()],{type:'application/octet-stream'}));toast('Swatches downloaded')};
+$('exAse').onclick=function(){download('tinto-palette.ase',new Blob([ase()],{type:'application/octet-stream'}));toast('Swatches downloaded')};
 
 /* ---------- share ---------- */
 function share(){
   var url=location.href;
-  if(navigator.share&&window.matchMedia('(pointer: coarse)').matches)navigator.share({title:'Pigmo palette',url:url}).catch(function(){});
+  if(navigator.share&&window.matchMedia('(pointer: coarse)').matches)navigator.share({title:'Tinto palette',url:url}).catch(function(){});
   else copy(url,'Share link copied');
 }
 $('share').onclick=share;
@@ -503,9 +504,9 @@ window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join
 
 /* ---------- palette cards ---------- */
 var saved=[];
-try{saved=JSON.parse(localStorage.getItem('pigmo-saved'))||[]}catch(e){}
+try{saved=JSON.parse(localStorage.getItem('tinto-saved'))||[]}catch(e){}
 if(!Array.isArray(saved))saved=[];
-function store(){try{localStorage.setItem('pigmo-saved',JSON.stringify(saved))}catch(e){}}
+function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}}
 function isSaved(p){var k=p.c.join();return saved.some(function(s){return s.c.join()===k})}
 function toggleSave(p){
   var k=p.c.join(),had=isSaved(p);

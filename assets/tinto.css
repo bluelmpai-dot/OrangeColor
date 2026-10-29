@@ -72,14 +72,24 @@ background:color-mix(in srgb,var(--surface) 84%,transparent);border:1px solid va
 transform-origin:calc(100% - 23px) -12px;opacity:0;transform:scale(.4);filter:blur(10px);visibility:hidden;
 transition:opacity .18s ease,transform var(--spring-snappy-dur) var(--spring-snappy),filter .25s ease,visibility 0s linear .3s}
 .menu.open{opacity:1;transform:none;filter:none;visibility:visible;transition:opacity .2s ease,transform var(--spring-smooth-dur) var(--spring-smooth),filter .3s ease,visibility 0s}
-.menu a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:18px;color:inherit;text-decoration:none;opacity:0;transform:translateY(-6px);
+.menu a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;color:inherit;text-decoration:none;opacity:0;transform:translateY(-6px);
 transition:background .15s,opacity .15s ease,transform .2s ease}
 .menu.open a{opacity:1;transform:none;transition:background .15s,opacity .3s ease calc(var(--i)*35ms + 40ms),transform var(--spring-smooth-dur) var(--spring-smooth) calc(var(--i)*35ms + 40ms)}
 .menu a:hover,.menu a:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .menu a:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .menu a[aria-current="page"]{background:color-mix(in srgb,var(--a0) 22%,transparent)}
-.menu strong{display:block;font-weight:700;line-height:1.3;letter-spacing:-.005em}.menu small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.menu strong{display:block;font-weight:700;line-height:1.3;letter-spacing:-.005em}
 .mi{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center}.mi svg{width:20px;height:20px}
+/* phones: the menu opens as a solid full-screen sheet; the logo and close button stay on top of it */
+@media (max-width:700px){
+  .menu{position:fixed;inset:0;z-index:1;width:auto;padding:calc(max(10px,env(safe-area-inset-top,0px)) + 74px) 16px max(24px,env(safe-area-inset-bottom,0px));border:0;border-radius:0;box-shadow:none;
+  background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;transform-origin:calc(100% - 39px) 33px}
+  .menu a{padding:14px;border-radius:20px;font-size:22px}
+  .menu .mi{width:50px;height:50px;border-radius:15px}.menu .mi svg{width:24px;height:24px}
+  html.menu-open{overflow:hidden}
+  .menu-open .top .logo,.menu-open #menuBtn{position:relative;z-index:2}
+  .menu-open .top{box-shadow:none}
+}
 .mi-index{background:color-mix(in srgb,var(--a1) 45%,var(--surface))}
 .mi-preview{background:color-mix(in srgb,var(--a3) 45%,var(--surface))}
 .mi-gradient{background:linear-gradient(135deg,var(--a0),var(--a2),var(--a4));color:#1E1D2B}
@@ -194,5 +204,5 @@ html.vt-theme::view-transition-old(tinto-top){display:none}
   :root{--line:#8A8898}
   .menu{background:var(--surface);border:1.5px solid var(--ink)}
   .top{border-bottom-color:var(--ink)}
-  .lead,.sec-head p,.lbl,.menu small{color:var(--ink)}
+  .lead,.sec-head p,.lbl{color:var(--ink)}
 }

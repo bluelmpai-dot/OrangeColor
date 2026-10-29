@@ -42,3 +42,34 @@ The current palette lives in the URL hash (for example `#FF8A7A-FFC27A-8FE3C0-8C
 ```
 .
 ├── welcome.html          Welcome page (first page for new visitors)
+├── index.html            Palette maker
+├── preview.html          See it in action
+├── gradient.html         Gradient maker
+├── contrast.html         Contrast check
+├── sitemap.xml
+└── assets/
+    ├── tinto.js          Shared logic
+    ├── tinto.css         Shared styles
+    ├── og-image.png      Social share preview (1200×630)
+    ├── favicon.png       Tab icon fallback
+    ├── apple-touch-icon.png
+    └── logo/             Logo files (SVG)
+```
+
+## Run it locally
+
+Any static file server works. From the project folder:
+
+```bash
+python3 -m http.server 5173
+```
+
+Then open http://localhost:5173/welcome.html.
+
+## Deploying
+
+The site is hosted on Netlify and deploys automatically from the `main` branch. There's no build command: the project folder is published as-is.
+
+## Credits
+
+Designed and developed by **Lwin Min Paing**.

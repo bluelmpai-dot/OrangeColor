@@ -249,10 +249,10 @@ SW.download=function(name,blob){var a=document.createElement('a');a.href=URL.cre
 
 /* ---------- header: theme toggle and page menu ---------- */
 var PAGES=[
-  {href:'index.html',k:'index',i:'home',t:'Palette maker',d:'Make, lock and shuffle palettes'},
-  {href:'preview.html',k:'preview',i:'monitor',t:'See it in action',d:'Your colors on real designs, in sunlight, at night and in print'},
-  {href:'gradient.html',k:'gradient',i:'gradient',t:'Gradient',d:'Smooth gradients, wallpapers and CSS'},
-  {href:'contrast.html',k:'contrast',i:'contrast',t:'Contrast check',d:'Readability scores, real-world tests and fixes'}
+  {href:'index.html',k:'index',i:'home',t:'Palette maker'},
+  {href:'preview.html',k:'preview',i:'monitor',t:'See it in action'},
+  {href:'gradient.html',k:'gradient',i:'gradient',t:'Gradient'},
+  {href:'contrast.html',k:'contrast',i:'contrast',t:'Contrast check'}
 ];
 function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
 SW.initChrome=function(){
@@ -271,7 +271,7 @@ SW.initChrome=function(){
     var wrap=document.createElement('div');wrap.className='menu-wrap';
     wrap.innerHTML='<button class="theme" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">'+I.menu+'</button>'+
       '<nav class="menu" id="menu" aria-label="Pages">'+PAGES.map(function(p,i){
-        return '<a data-page="'+p.href+'" href="'+p.href+'" style="--i:'+i+'"'+(p.href===cur?' aria-current="page"':'')+'><span class="mi mi-'+p.k+'">'+I[p.i]+'</span><span><strong>'+p.t+'</strong><small>'+p.d+'</small></span></a>';
+        return '<a data-page="'+p.href+'" href="'+p.href+'" style="--i:'+i+'"'+(p.href===cur?' aria-current="page"':'')+'><span class="mi mi-'+p.k+'">'+I[p.i]+'</span><strong>'+p.t+'</strong></a>';
       }).join('')+'</nav>';
     top.appendChild(wrap);
     /* pages marked data-nav="full" show the pages as links in the bar; the menu button returns only on narrow screens */
@@ -293,7 +293,7 @@ SW.initChrome=function(){
     var btn=wrap.querySelector('#menuBtn'),menu=wrap.querySelector('#menu');
     menu.inert=true;
     /* class-driven transitions retarget from the current value, so opening and closing can be interrupted */
-    function set(open){menu.classList.toggle('open',open);menu.inert=!open;btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu')}
+    function set(open){menu.classList.toggle('open',open);menu.inert=!open;root.classList.toggle('menu-open',open);btn.innerHTML=open?I.close:I.menu;btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu')}
     btn.onclick=function(e){e.stopPropagation();set(!menu.classList.contains('open'))};
     document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!wrap.contains(e.target))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus()}});

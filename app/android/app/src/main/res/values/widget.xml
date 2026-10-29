@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Palette of the day</string>
+    <string name="widget_description">A fresh color palette every day. Tap to open it in Pigmo.</string>
+
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_ink">#1D1D1F</color>
+    <color name="widget_muted">#6E6E73</color>
+
+    <dimen name="widget_radius">22dp</dimen>
+    <dimen name="widget_inner_radius">12dp</dimen>
+
+    <style name="WidgetSwatch">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">bottom|center_horizontal</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+</resources>

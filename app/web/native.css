@@ -1,0 +1,4 @@
+/* App-only tweaks, loaded alongside native.js. The site already respects safe areas;
+   this just removes web-only bits that make no sense inside the app. */
+.native-app body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+.native-app input,.native-app textarea,.native-app [contenteditable]{-webkit-user-select:text;user-select:text}

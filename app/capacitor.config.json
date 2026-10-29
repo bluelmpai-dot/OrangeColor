@@ -1,0 +1,8 @@
+{
+  "appId": "app.pigmo.palettes",
+  "appName": "Pigmo",
+  "webDir": "www",
+  "backgroundColor": "#F5F5F7",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false }
+}

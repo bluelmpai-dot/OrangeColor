@@ -218,24 +218,17 @@ SW.setPalette=function(c){
   try{localStorage.setItem('pigmo-last',JSON.stringify(c))}catch(e){}
   for(var k=0;k<5;k++)root.style.setProperty('--a'+k,c[k%c.length]);
   SW.syncLinks();
-  if(SW.ready)SW.twirlMark();
+  if(SW.ready)SW.dealMark();
 };
-/* the sakura mark: turns with the scroll, twirls on a new palette, blooms open once per visit */
-var twirl=0;
+/* the swatch-stack mark: its cards wear the current palette and deal back in when it changes */
 function marks(){return document.querySelectorAll('.pm')}
+function deal(m){m.classList.remove('deal');void m.getBoundingClientRect();m.classList.add('deal')}
 function initMark(){
   if(reduceMotion.matches)return;
-  var first=marks()[0];
-  try{if(first&&!sessionStorage.getItem('pigmo-bloomed')){sessionStorage.setItem('pigmo-bloomed','1');first.classList.add('bloom');first.addEventListener('animationend',function(){first.classList.remove('bloom')},{once:true})}}catch(e){}
-  var queued=false;
-  window.addEventListener('scroll',function(){
-    if(queued)return;queued=true;
-    setTimeout(function(){queued=false;var d=(window.scrollY*.12%360).toFixed(1)+'deg';[].forEach.call(marks(),function(m){m.style.setProperty('--spin',d)})},16);
-  },{passive:true});
+  try{if(!sessionStorage.getItem('pigmo-dealt')){sessionStorage.setItem('pigmo-dealt','1');[].forEach.call(marks(),deal)}}catch(e){}
 }
-SW.twirlMark=function(){
-  if(reduceMotion.matches)return;
-  twirl+=72;[].forEach.call(marks(),function(m){m.style.setProperty('--twirl',twirl+'deg')});
+SW.dealMark=function(){
+  if(!reduceMotion.matches)[].forEach.call(marks(),deal);
 };
 SW.syncLinks=function(){
   var hsh=SW.readHash()?location.hash:'';

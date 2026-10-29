@@ -218,18 +218,15 @@ SW.setPalette=function(c){
   try{localStorage.setItem('pigmo-last',JSON.stringify(c))}catch(e){}
   for(var k=0;k<5;k++)root.style.setProperty('--a'+k,c[k%c.length]);
   SW.syncLinks();
-  if(SW.ready)SW.dealMark();
+  if(SW.ready)SW.waveMark();
 };
-/* the swatch-stack mark: its cards wear the current palette and deal back in when it changes */
-function marks(){return document.querySelectorAll('.pm')}
-function deal(m){m.classList.remove('deal');void m.getBoundingClientRect();m.classList.add('deal')}
+/* the wordmark: its five letters ripple through the current palette when it changes */
+function marks(){return document.querySelectorAll('.wm')}
+function wave(m){m.classList.remove('wave');void m.offsetWidth;m.classList.add('wave')}
 function initMark(){
-  if(reduceMotion.matches)return;
-  try{if(!sessionStorage.getItem('pigmo-dealt')){sessionStorage.setItem('pigmo-dealt','1');[].forEach.call(marks(),deal)}}catch(e){}
+  try{if(!sessionStorage.getItem('pigmo-waved')){sessionStorage.setItem('pigmo-waved','1');[].forEach.call(marks(),wave)}}catch(e){}
 }
-SW.dealMark=function(){
-  if(!reduceMotion.matches)[].forEach.call(marks(),deal);
-};
+SW.waveMark=function(){[].forEach.call(marks(),wave)};
 SW.syncLinks=function(){
   var hsh=SW.readHash()?location.hash:'';
   [].forEach.call(document.querySelectorAll('a[data-page]'),function(a){a.setAttribute('href',a.getAttribute('data-page')+hsh)});
@@ -353,8 +350,8 @@ var FOOT=[
 function mountFooter(){
   var main=document.querySelector('main');if(!main||document.querySelector('.foot'))return;
   var f=document.createElement('footer');f.className='foot';f.setAttribute('data-reveal','');
-  var logo=document.querySelector('.logo svg');
-  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html">'+(logo?logo.outerHTML:'')+'<span>Pigmo</span></a>'+
+  var logo=document.querySelector('.logo .wm');
+  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Pigmo welcome page">'+(logo?logo.outerHTML:'Pigmo')+'</a>'+
     '<p>Palettes from your photos, tested for real life: sunlight, night screens, print and every kind of eyes.</p></div>'+
     FOOT.map(function(col){return '<nav aria-label="'+col[0]+'"><h4>'+col[0]+'</h4><ul>'+col[1].map(function(l){return '<li><a data-page="'+l[1]+'" href="'+l[1]+'">'+l[0]+'</a></li>'}).join('')+'</ul></nav>'}).join('')+'</div>'+
     '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' Pigmo. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+

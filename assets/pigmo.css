@@ -35,14 +35,14 @@ code,kbd{font-variant-numeric:tabular-nums}
 .top{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 calc(50% - 50vw) clamp(18px,3vw,32px);padding:max(10px,env(safe-area-inset-top,0px)) calc(50vw - 50%) 10px;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .3s ease,background .4s ease,border-color .4s ease;view-transition-name:pigmo-top}
 .top.scrolled{box-shadow:0 6px 20px -14px rgba(0,0,0,.35)}
 .logo{margin-right:auto;display:flex;align-items:center;gap:10px;font:800 24px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;color:inherit;text-decoration:none}
-/* swatch-stack mark: cards wear the current palette, fan out on hover and deal back in when the palette changes */
-.logo svg{width:38px;height:38px;display:block;overflow:visible;transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
-.pm rect{stroke:var(--bg);stroke-width:.8;transition:fill .5s ease,transform var(--spring-bouncy-dur) var(--spring-bouncy);transition-delay:0s,calc(var(--i)*30ms)}
-.logo:hover .pm rect,.logo:focus-visible .pm rect{transform:translate(calc(var(--i)*1.6px),calc(var(--i)*1.6px))}
-.logo:hover .pm rect:last-child,.logo:focus-visible .pm rect:last-child{transform:translate(-1px,-1.5px)}
-.logo:active svg{transform:scale(.86)}
-.pm.deal rect{animation:pm-deal var(--spring-bouncy-dur) var(--spring-bouncy) both;animation-delay:calc(var(--i)*60ms)}
-@keyframes pm-deal{from{transform:translate(calc(var(--i)*-6px),calc(var(--i)*-6px))}}
+/* PIGMO wordmark: five letters for five palette colors. They light up on hover and ripple when the palette changes */
+.wm{display:inline-flex;font-size:24px;letter-spacing:-.01em;line-height:1}
+.wm i{font-style:normal;display:inline-block;color:var(--ink);transition:color .35s ease,transform var(--spring-bouncy-dur) var(--spring-bouncy);transition-delay:calc(var(--i)*40ms)}
+.logo:hover .wm i,.logo:focus-visible .wm i{color:color-mix(in oklab,var(--c) 82%,var(--ink));transform:translateY(-2px)}
+.logo:active .wm{transform:scale(.94)}.wm{transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.wm.wave i{animation:wm-wave 1.1s ease both;animation-delay:calc(var(--i)*70ms)}
+@keyframes wm-fade{35%{color:color-mix(in oklab,var(--c) 82%,var(--ink))}}
+@keyframes wm-wave{35%{color:color-mix(in oklab,var(--c) 82%,var(--ink));transform:translateY(-3px)}}
 .theme{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0;transition:transform var(--spring-snappy-dur) var(--spring-snappy),border-color .2s,background .3s,color .3s}
 .theme:hover{border-color:var(--ink)}.theme svg{width:22px;height:22px;transition:transform var(--spring-smooth-dur) var(--spring-smooth)}
 .theme:hover svg{transform:rotate(18deg)}
@@ -176,7 +176,7 @@ html.vt-theme::view-transition-old(pigmo-top){display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;scroll-behavior:auto!important}
   .reveal,.menu,.menu a,.toast,body.dimmed main{transform:none!important;filter:none!important}
-  .pm rect,.logo svg{transition:fill .5s ease!important;animation:none!important}
+  .wm i,.wm{transform:none!important}.wm.wave i{animation-name:wm-fade}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media (prefers-reduced-transparency:reduce){

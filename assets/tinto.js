@@ -222,7 +222,7 @@ SW.setPalette=function(c){
   SW.syncLinks();
   if(SW.ready)SW.waveMark();
 };
-/* the logo: the drop drips and the five letters ripple through the current palette when it changes */
+/* the logo: the block hops and its window cycles through the new palette when it changes */
 function marks(){return document.querySelectorAll('.logo')}
 function wave(m){m.classList.remove('wave');void m.offsetWidth;m.classList.add('wave')}
 function initMark(){
@@ -353,7 +353,7 @@ function mountFooter(){
   var main=document.querySelector('main');if(!main||document.querySelector('.foot'))return;
   var f=document.createElement('footer');f.className='foot';f.setAttribute('data-reveal','');
   var logo=document.querySelector('.top .logo');
-  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Tinto welcome page">'+(logo?logo.innerHTML:'TINTO')+'</a>'+
+  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Tinto welcome page">'+(logo?logo.innerHTML:'Tinto')+'</a>'+
     '<p>Palettes from your photos, tested for real life: sunlight, night screens, print and every kind of eyes.</p></div>'+
     FOOT.map(function(col){return '<nav aria-label="'+col[0]+'"><h4>'+col[0]+'</h4><ul>'+col[1].map(function(l){return '<li><a data-page="'+l[1]+'" href="'+l[1]+'">'+l[0]+'</a></li>'}).join('')+'</ul></nav>'}).join('')+'</div>'+
     '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' Tinto. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+

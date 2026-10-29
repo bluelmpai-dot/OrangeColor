@@ -35,24 +35,20 @@ code,kbd{font-variant-numeric:tabular-nums}
 .top{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 calc(50% - 50vw) clamp(18px,3vw,32px);padding:max(10px,env(safe-area-inset-top,0px)) calc(50vw - 50%) 10px;background:var(--surface);border-bottom:1px solid var(--line);transition:box-shadow .3s ease,background .4s ease,border-color .4s ease;view-transition-name:tinto-top}
 .top.scrolled{box-shadow:0 6px 20px -14px rgba(0,0,0,.35)}
 .logo{margin-right:auto;display:flex;align-items:center;gap:8px;font:800 24px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;color:inherit;text-decoration:none}
-/* logo: a solid pigment drop beside the TINTO wordmark. On hover the drop takes your first palette color and its droplet hops,
-   the five letters take the five palette colors; when the palette changes the drop drips and the letters ripple */
-.pd{width:28px;height:28px;display:block;overflow:visible;margin-top:-3px}
-.pd-drop,.pd-dot{fill:var(--ink);transform-box:view-box;transition:fill .35s ease,transform var(--spring-bouncy-dur) var(--spring-bouncy)}
-.pd-drop{transform-origin:21px 44px}.pd-dot{transform-origin:36.6px 12.6px}
-.logo:hover .pd-drop,.logo:focus-visible .pd-drop{fill:color-mix(in oklab,var(--a0) 82%,var(--ink));transform:rotate(-7deg)}
-.logo:hover .pd-dot,.logo:focus-visible .pd-dot{fill:color-mix(in oklab,var(--a1) 82%,var(--ink));transform:translate(1.5px,-3px) scale(1.15)}
-.logo.wave .pd-drop{animation:pd-drip .9s var(--spring-bouncy) both}
-.logo.wave .pd-dot{animation:pd-hop .9s var(--spring-bouncy) both;animation-delay:80ms}
-@keyframes pd-drip{30%{fill:color-mix(in oklab,var(--a0) 82%,var(--ink));transform:scale(1.08,.88)}}
-@keyframes pd-hop{30%{fill:color-mix(in oklab,var(--a1) 82%,var(--ink));transform:translate(1.5px,-4px)}}
-.wm{display:inline-flex;font-size:24px;letter-spacing:-.01em;line-height:1}
-.wm i{font-style:normal;display:inline-block;color:var(--ink);transition:color .35s ease,transform var(--spring-bouncy-dur) var(--spring-bouncy);transition-delay:calc(var(--i)*40ms)}
-.logo:hover .wm i,.logo:focus-visible .wm i{color:color-mix(in oklab,var(--c) 82%,var(--ink));transform:translateY(-2px)}
+/* logo: a chunky swatch block with a happy face, beside plain "Tinto" text. On hover it tilts up and its window fills with
+   your first palette color; when the palette changes it hops while the window cycles through all five colors */
+.tc{width:30px;height:30px;display:block;overflow:visible;margin-top:-2px;transform-origin:50% 60%;transition:transform var(--spring-bouncy-dur) var(--spring-bouncy)}
+.tc-body,.tc-mouth{fill:var(--ink)}.tc-eyes{stroke:var(--ink)}
+.tc-swatch{fill:var(--a0);opacity:0;transform-box:view-box;transform-origin:28.5px 21px;transform:scale(.55);transition:opacity .25s ease,fill .4s ease,transform var(--spring-bouncy-dur) var(--spring-bouncy)}
+.tc-mouth{transform-box:view-box;transform-origin:28.5px 22.4px;transition:transform var(--spring-bouncy-dur) var(--spring-bouncy)}
+.logo:hover .tc,.logo:focus-visible .tc{transform:rotate(-7deg) translateY(-1px)}
+.logo:hover .tc-swatch,.logo:focus-visible .tc-swatch{opacity:1;transform:none}
+.logo:hover .tc-mouth,.logo:focus-visible .tc-mouth{transform:scale(1.08,1.22)}
 .logo{transition:transform var(--spring-snappy-dur) var(--spring-snappy)}.logo:active{transform:scale(.95)}
-.logo.wave .wm i{animation:wm-wave 1.1s ease both;animation-delay:calc(120ms + var(--i)*70ms)}
-@keyframes wm-fade{35%{color:color-mix(in oklab,var(--c) 82%,var(--ink))}}
-@keyframes wm-wave{35%{color:color-mix(in oklab,var(--c) 82%,var(--ink));transform:translateY(-3px)}}
+.logo.wave .tc{animation:tc-hop .8s var(--spring-bouncy) both}
+.logo.wave .tc-swatch{animation:tc-cycle 1.5s ease both}
+@keyframes tc-hop{30%{transform:translateY(-3px) rotate(-5deg)}}
+@keyframes tc-cycle{0%{opacity:0;transform:scale(.55)}10%{opacity:1;transform:none;fill:var(--a0)}28%{fill:var(--a1)}46%{fill:var(--a2)}64%{fill:var(--a3)}82%{opacity:1;fill:var(--a4);transform:none}100%{opacity:0;transform:none;fill:var(--a4)}}
 .theme{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0;transition:transform var(--spring-snappy-dur) var(--spring-snappy),border-color .2s,background .3s,color .3s}
 .theme:hover{border-color:var(--ink)}.theme svg{width:22px;height:22px;transition:transform var(--spring-smooth-dur) var(--spring-smooth)}
 .theme:hover svg{transform:rotate(18deg)}
@@ -186,7 +182,7 @@ html.vt-theme::view-transition-old(tinto-top){display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;scroll-behavior:auto!important}
   .reveal,.menu,.menu a,.toast,body.dimmed main{transform:none!important;filter:none!important}
-  .wm i,.pd-drop,.pd-dot,.logo{transform:none!important}.logo.wave .wm i{animation-name:wm-fade}.logo.wave .pd-drop,.logo.wave .pd-dot{animation:none}
+  .tc,.tc-mouth,.logo{transform:none!important;animation-name:none}.logo.wave .tc-swatch{animation:tc-cycle 1.5s ease both}.tc-swatch{transform:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 @media (prefers-reduced-transparency:reduce){

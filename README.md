@@ -51,7 +51,7 @@ The current palette lives in the URL hash (for example `#FF8A7A-FFC27A-8FE3C0-8C
     ├── tinto.js          Shared logic
     ├── tinto.css         Shared styles
     ├── og-image.png      Social share preview (1200×630)
-    ├── favicon.png       Tab icon fallback
+    ├── favicon-*.png     Tab and search-result icons (48, 96, 192 px)
     ├── apple-touch-icon.png
     └── logo/             Logo files (SVG)
 ```

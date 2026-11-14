@@ -1,4 +1,4 @@
-/* Shared Tinto code: color math, names, viewing conditions, palette state, header and menu */
+/* Shared OrangeColor code: color math, names, viewing conditions, palette state, header and menu */
 (function(){
 var SW=window.SW={};
 var root=document.documentElement;
@@ -249,11 +249,11 @@ SW.download=function(name,blob){var a=document.createElement('a');a.href=URL.cre
 
 /* ---------- header: theme toggle and page menu ---------- */
 var PAGES=[
-  {href:'index.html',k:'index',i:'home',t:'Palette maker'},
-  {href:'preview.html',k:'preview',i:'monitor',t:'See it in action'},
-  {href:'gradient.html',k:'gradient',i:'gradient',t:'Gradient'},
-  {href:'contrast.html',k:'contrast',i:'contrast',t:'Contrast check'}
+  {href:'index.html',k:'index',i:'home',t:'Palettes'},
+  {href:'gradient.html',k:'gradient',i:'gradient',t:'Gradient'}
 ];
+/* pages are numbered 01, 02, … in the nav, like an index */
+function num(i){return ('0'+(i+1)).slice(-2)}
 function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
 SW.initChrome=function(){
   [].forEach.call(document.querySelectorAll('[data-ico]'),function(el){el.outerHTML=I[el.getAttribute('data-ico')]});
@@ -271,14 +271,16 @@ SW.initChrome=function(){
     var wrap=document.createElement('div');wrap.className='menu-wrap';
     wrap.innerHTML='<button class="theme" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">'+I.menu+'</button>'+
       '<nav class="menu" id="menu" aria-label="Pages">'+PAGES.map(function(p,i){
-        return '<a data-page="'+p.href+'" href="'+p.href+'" style="--i:'+i+'"'+(p.href===cur?' aria-current="page"':'')+'><span class="mi mi-'+p.k+'">'+I[p.i]+'</span><strong>'+p.t+'</strong></a>';
+        return '<a data-page="'+p.href+'" href="'+p.href+'" style="--i:'+i+'"'+(p.href===cur?' aria-current="page"':'')+'><span class="mi">'+num(i)+'</span><strong>'+p.t+'</strong></a>';
       }).join('')+'</nav>';
     top.appendChild(wrap);
     /* pages marked data-nav="full" show the pages as links in the bar; the menu button returns only on narrow screens */
     if(document.body.getAttribute('data-nav')==='full'){
       top.classList.add('has-topnav');
       var nav=document.createElement('nav');nav.className='topnav';nav.setAttribute('aria-label','Main');
-      nav.innerHTML='<span class="nav-pill" aria-hidden="true"></span>'+PAGES.map(function(p){return '<a data-page="'+p.href+'" href="'+p.href+'"'+(p.href===cur?' aria-current="page"':'')+'>'+p.t+'</a>'}).join('');
+      nav.innerHTML='<span class="nav-pill" aria-hidden="true"></span>'+PAGES.map(function(p,i){return '<a data-page="'+p.href+'" href="'+p.href+'"'+(p.href===cur?' aria-current="page"':'')+' aria-label="'+p.t+'"><span class="n">'+num(i)+'</span><span class="t">'+p.t+'</span></a>'}).join('');
+      /* when no tab is current, every tab spells out its name */
+      if(!nav.querySelector('[aria-current]'))nav.classList.add('all');
       top.insertBefore(nav,top.querySelector('.logo').nextSibling);
       /* a soft pill slides to whichever link is under the pointer; transitions retarget, so it follows smoothly */
       var pill=nav.querySelector('.nav-pill');
@@ -344,19 +346,17 @@ SW.scrollToTop=function(target){
 
 /* ---------- footer, shared by every page ---------- */
 var FOOT=[
-  ['Tools',[['Palette maker','index.html'],['Extract colors from a photo','index.html?go=bento'],['See it in action','preview.html'],['Gradient maker','gradient.html'],['Contrast checker','contrast.html']]],
-  ['Discover',[['Palette ideas','index.html?go=ideaTitle'],['Matches for your palette','index.html?go=matchTitle'],['Real-world conditions','preview.html?go=realTitle'],['Blending compared','gradient.html?go=cmpTitle'],['Best pairs in your palette','contrast.html?go=bestTitle']]],
-  ['Help',[['Keyboard shortcuts','index.html?go=keys'],['Export your palette','index.html?go=export'],['Suggested contrast fixes','contrast.html?go=fixTitle'],['Download a wallpaper','gradient.html?go=dlBtn']]],
-  ['Tinto',[['Welcome tour','welcome.html'],['What Tinto can do','welcome.html?go=features'],['Your privacy','welcome.html?go=privacy']]]
+  ['Palettes',[['Palette maker','index.html'],['Matches for your palette','index.html?go=matchTitle'],['Palette ideas','index.html?go=ideaTitle'],['Export your palette','index.html?go=export'],['Keyboard shortcuts','index.html?go=keys']]],
+  ['Gradient',[['Gradient maker','gradient.html'],['Blending compared','gradient.html?go=cmpTitle'],['Download a wallpaper','gradient.html?go=dlBtn']]]
 ];
 function mountFooter(){
   var main=document.querySelector('main');if(!main||document.querySelector('.foot'))return;
   var f=document.createElement('footer');f.className='foot';f.setAttribute('data-reveal','');
   var logo=document.querySelector('.top .logo');
-  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="welcome.html" href="welcome.html" aria-label="Tinto welcome page">'+(logo?logo.innerHTML:'Tinto')+'</a>'+
-    '<p>Palettes from your photos, tested for real life: sunlight, night screens, print and every kind of eyes.</p></div>'+
+  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="index.html" href="index.html" aria-label="OrangeColor home">'+(logo?logo.innerHTML:'OrangeColor')+'</a>'+
+    '<p>Color palettes and gradients, made simple.</p></div>'+
     FOOT.map(function(col){return '<nav aria-label="'+col[0]+'"><h4>'+col[0]+'</h4><ul>'+col[1].map(function(l){return '<li><a data-page="'+l[1]+'" href="'+l[1]+'">'+l[0]+'</a></li>'}).join('')+'</ul></nav>'}).join('')+'</div>'+
-    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' Tinto. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+
+    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' OrangeColor. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+
     '<div class="foot-tools"><div class="seg" id="footTheme" role="group" aria-label="Appearance"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>'+
     '<button class="btn" type="button" id="toTop">'+I.apply+'Back to top</button></div></div>';
   main.appendChild(f);

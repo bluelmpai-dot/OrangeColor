@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gradient Generator from Your Palette – Tinto</title>
+<title>Gradient Generator from Your Palette – OrangeColor</title>
 <meta name="description" content="Turn your palette into linear, radial, conic or mesh gradients with smooth OKLab blending. Copy the CSS or Tailwind class, or download a wallpaper.">
-<link rel="canonical" href="https://tintocolors.netlify.app/gradient.html">
+<link rel="canonical" href="https://orangecolor.netlify.app/gradient.html">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinto">
-<meta property="og:title" content="Gradient Generator from Your Palette – Tinto">
+<meta property="og:site_name" content="OrangeColor">
+<meta property="og:title" content="Gradient Generator from Your Palette – OrangeColor">
 <meta property="og:description" content="Turn your palette into linear, radial, conic or mesh gradients with smooth OKLab blending. Copy the CSS or Tailwind class, or download a wallpaper.">
-<meta property="og:url" content="https://tintocolors.netlify.app/gradient.html">
-<meta property="og:image" content="https://tintocolors.netlify.app/assets/og-image.png">
+<meta property="og:url" content="https://orangecolor.netlify.app/gradient.html">
+<meta property="og:image" content="https://orangecolor.netlify.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinto – Every photo has a palette.">
+<meta property="og:image:alt" content="OrangeColor – palettes and gradients">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gradient Generator from Your Palette – Tinto">
+<meta name="twitter:title" content="Gradient Generator from Your Palette – OrangeColor">
 <meta name="twitter:description" content="Turn your palette into linear, radial, conic or mesh gradients with smooth OKLab blending. Copy the CSS or Tailwind class, or download a wallpaper.">
-<meta name="twitter:image" content="https://tintocolors.netlify.app/assets/og-image.png">
+<meta name="twitter:image" content="https://orangecolor.netlify.app/assets/og-image.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo/tinto-symbol.svg">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -29,13 +29,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tinto.css">
 <script src="assets/tinto.js"></script>
 <style>
 .studio{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
 .stage{padding:10px}
-.gbig{height:clamp(260px,40vw,440px);border-radius:20px;transition:background .3s}
+.gbig{height:clamp(260px,40vw,440px);border-radius:var(--r-md);transition:background .3s}
 .flow{background-size:200% 200%!important;animation:tintoFlow 12s ease-in-out infinite alternate}
 @keyframes tintoFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
 .stage-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 8px 4px}
@@ -43,15 +43,15 @@
 .ctl{display:grid;gap:18px}
 .ctl-row{display:grid;gap:8px}
 .ctl-row .lbl{margin:0}
-.range{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.range{display:flex;align-items:center;gap:12px;font-weight:500;font-size:14px}
 .range input{flex:1;accent-color:var(--ink)}.range output{min-width:42px;text-align:right;color:var(--muted)}
 .range input:disabled{opacity:.35}
-.toggle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;cursor:pointer}
 .toggle input{width:20px;height:20px;accent-color:var(--ink)}
 .toggle small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .space-note{margin:0;color:var(--muted);font-size:13px}
 .stops{display:grid;gap:6px}
-.stop{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1.5px solid var(--line);border-radius:14px}
+.stop{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:14px}
 .stop input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink);flex:none}
 .stop i{width:26px;height:26px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .stop code{font:600 13px ui-monospace,Menlo,monospace;width:64px;flex:none}
@@ -61,24 +61,24 @@
 .out{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
 .out .chips{margin-bottom:12px}
 .note{margin:0 0 14px;font-size:13px;color:var(--muted)}
-.sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);padding:10px 34px 10px 14px;border-radius:14px;font:700 15px "DM Sans",sans-serif;width:100%;cursor:pointer}
+.sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);padding:10px 34px 10px 14px;border-radius:14px;font:500 15px Inter,system-ui,sans-serif;width:100%;cursor:pointer}
 .dl{display:grid;gap:12px}
 .dl-prev{border-radius:14px;margin:0 auto;max-width:100%;max-height:150px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .uses{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
 .use{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-height:220px;text-align:center}
 .use .lbl{margin:0}
-.u-btn{border:0;border-radius:999px;padding:14px 26px;font:700 16px "DM Sans",sans-serif;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
-.u-txt{font:800 clamp(40px,5vw,58px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;-webkit-background-clip:text;background-clip:text;color:transparent}
+.u-btn{border:0;border-radius:999px;padding:14px 26px;font:500 16px Inter,system-ui,sans-serif;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.u-txt{font:400 clamp(40px,5vw,58px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;-webkit-background-clip:text;background-clip:text;color:transparent}
 .u-card{width:100%;border:3px solid transparent;border-radius:20px;padding:18px;text-align:left}
-.u-card b{display:block;font:800 18px "Bricolage Grotesque",sans-serif}.u-card small{color:var(--muted)}
+.u-card b{display:block;font:500 18px Inter,system-ui,sans-serif}.u-card small{color:var(--muted)}
 .u-ph{width:96px;height:190px;border-radius:22px;border:5px solid #121118;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
 .vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:clamp(12px,1.6vw,20px)}
 .var{padding:10px 10px 14px;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:10px;transition:transform var(--spring-smooth-dur) var(--spring-smooth),box-shadow .25s,background .3s,border-color .3s}
-.var:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px color-mix(in srgb,var(--ink) 55%,transparent)}
-.var div{height:130px;border-radius:18px}.var b{font:800 17px "Bricolage Grotesque",sans-serif;padding:0 6px}.var small{color:var(--muted);font-size:13px;padding:0 6px;margin-top:-8px}
+.var:hover{transform:translateY(-2px)}
+.var div{height:130px;border-radius:18px}.var b{font:500 17px Inter,system-ui,sans-serif;padding:0 6px}.var small{color:var(--muted);font-size:13px;padding:0 6px;margin-top:-8px}
 .cmp{display:grid;gap:14px}
 .cmp-row{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center}
-.cmp-row b{display:block;font:800 18px "Bricolage Grotesque",sans-serif}.cmp-row p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.cmp-row b{display:block;font:500 18px Inter,system-ui,sans-serif}.cmp-row p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .cmp-bar{height:72px;border-radius:16px}
 @media (max-width:960px){.studio,.out{grid-template-columns:1fr}.uses{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.cmp-row{grid-template-columns:1fr}.uses{grid-template-columns:1fr}}
@@ -86,7 +86,7 @@
 </head>
 <body data-nav="full">
 <main>
-  <header class="top"><a class="logo" href="welcome.html" data-page="welcome.html" aria-label="Tinto welcome page"><svg class="tc" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="tc-m"><rect width="48" height="48" fill="#fff"/><path d="M18.6 7.6h19.8a1.9 1.9 0 0 1 1.9 1.9v22.9a1.9 1.9 0 0 1-1.9 1.9H18.6a1.9 1.9 0 0 1-1.9-1.9V9.5a1.9 1.9 0 0 1 1.9-1.9Z" fill="#000"/></mask></defs><path class="tc-body" d="M14.5 4H40a3.5 3.5 0 0 1 3.5 3.5V36l-7 7.5H9.5A3.5 3.5 0 0 1 6 40V12.5Z" mask="url(#tc-m)"/><path class="tc-swatch" d="M18.6 7.6h19.8a1.9 1.9 0 0 1 1.9 1.9v22.9a1.9 1.9 0 0 1-1.9 1.9H18.6a1.9 1.9 0 0 1-1.9-1.9V9.5a1.9 1.9 0 0 1 1.9-1.9Z" fill="none"/><g class="tc-face"><path class="tc-eyes" d="M21.6 18.6a2.6 2.6 0 0 1 5 0M30.4 18.6a2.6 2.6 0 0 1 5 0" fill="none" stroke-width="2" stroke-linecap="round"/><path class="tc-mouth" d="M22.4 22.4c4 1.9 8.2 1.9 12.2 0 .7-.3 1.4.4 1.1 1.1-1.2 3.1-4 5.1-7.2 5.1s-6-2-7.2-5.1c-.3-.7.4-1.4 1.1-1.1Z"/></g></svg><span>Tinto</span></a><button class="theme" id="theme" type="button"></button></header>
+  <header class="top"><a class="logo" href="index.html" data-page="index.html" aria-label="OrangeColor home"><svg class="tc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF7A2F"/></svg><span>OrangeColor</span></a><button class="theme" id="theme" type="button"></button></header>
   <div class="page-hero">
     <h1>Gradient</h1>
     <p class="lead">Turn your palette into a gradient. Choose the shape, the way colors blend, and which colors to include, then copy the CSS or download a wallpaper.</p>
@@ -321,7 +321,7 @@ $('reverse').onclick=function(){var cs=g.stops.map(function(s){return s.c}).reve
 $('reshuffle').onclick=function(){newMesh();render(true);renderVars()};
 $('copyCode').onclick=function(){SW.copy($('code').textContent,'Code copied')};
 $('size').onchange=drawPreview;
-$('dlBtn').onclick=function(){var s=sizeVal(),cv=document.createElement('canvas');drawTo(cv,s[0],s[1],g);cv.toBlob(function(b){SW.download('tinto-gradient-'+s[0]+'x'+s[1]+'.png',b);SW.toast('Image downloaded')})};
+$('dlBtn').onclick=function(){var s=sizeVal(),cv=document.createElement('canvas');drawTo(cv,s[0],s[1],g);cv.toBlob(function(b){SW.download('orangecolor-gradient-'+s[0]+'x'+s[1]+'.png',b);SW.toast('Image downloaded')})};
 initStops();render();renderVars();
 })();
 </script>

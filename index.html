@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Color Palette Generator from Photos – Tinto</title>
-<meta name="description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<link rel="canonical" href="https://tintocolors.netlify.app/">
+<title>Color Palette Generator – OrangeColor</title>
+<meta name="description" content="Make a color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
+<link rel="canonical" href="https://orangecolor.netlify.app/">
 <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Tinto">
-<meta property="og:title" content="Color Palette Generator from Photos – Tinto">
-<meta property="og:description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<meta property="og:url" content="https://tintocolors.netlify.app/">
-<meta property="og:image" content="https://tintocolors.netlify.app/assets/og-image.png">
+<meta property="og:site_name" content="OrangeColor">
+<meta property="og:title" content="Color Palette Generator – OrangeColor">
+<meta property="og:description" content="Make a color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
+<meta property="og:url" content="https://orangecolor.netlify.app/">
+<meta property="og:image" content="https://orangecolor.netlify.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tinto – Every photo has a palette.">
+<meta property="og:image:alt" content="OrangeColor – palettes and gradients">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Color Palette Generator from Photos – Tinto">
-<meta name="twitter:description" content="Upload a photo to get its color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
-<meta name="twitter:image" content="https://tintocolors.netlify.app/assets/og-image.png">
+<meta name="twitter:title" content="Color Palette Generator – OrangeColor">
+<meta name="twitter:description" content="Make a color palette with hex codes. Lock, shuffle and export 3, 5 or 8 colors as CSS, Tailwind, JSON, PNG or Adobe swatches. Free, no sign-up.">
+<meta name="twitter:image" content="https://orangecolor.netlify.app/assets/og-image.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tinto","alternateName":"Tinto Colors","url":"https://tintocolors.netlify.app/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OrangeColor","url":"https://orangecolor.netlify.app/"}</script>
 <link rel="icon" type="image/svg+xml" href="assets/logo/tinto-symbol.svg">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -30,102 +30,61 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tinto.css">
 <script src="assets/tinto.js"></script>
-<script>/* a new visit starts on the welcome page; shared palette links and in-app navigation go straight to the app */try{if(!location.hash&&!location.search&&!sessionStorage.getItem('tinto-session'))location.replace('welcome.html')}catch(e){}</script>
 <style>
-.cb-protan{filter:url(#cb-protan)}.cb-deutan{filter:url(#cb-deutan)}.cb-tritan{filter:url(#cb-tritan)}.cb-achroma{filter:url(#cb-achroma)}
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(clamp(128px,15vh,200px),auto);gap:clamp(12px,1.6vw,20px)}
-.title{grid-column:1/3;grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-end;background:color-mix(in srgb,var(--a0) 22%,var(--surface))}
-.title .lead{max-width:36ch}
-.thumb{grid-column:3/5;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-style:dashed;border-width:2px;padding:16px 20px;cursor:pointer}.dz-ico{width:72px;height:72px;flex:none;border-radius:20px;background:color-mix(in srgb,var(--a4) 28%,var(--surface));display:grid;place-items:center;overflow:hidden}.dz-ico svg{width:30px;height:30px}.dz-ico img{width:100%;height:100%;object-fit:cover;display:block}.dz-txt{flex:1;min-width:130px;display:flex;flex-direction:column;line-height:1.3}.dz-txt strong{font-size:17px}.dz-txt span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.dz-btns{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
-.hint{font-size:14px;color:var(--muted);text-align:center;margin:14px 0 0}
-.sw{position:relative;display:flex;padding:0;border-color:transparent;animation:pop var(--spring-smooth-dur) var(--spring-smooth) both;animation-delay:calc(var(--i)*45ms);transition:transform var(--spring-smooth-dur) var(--spring-smooth),background-color .7s cubic-bezier(.4,0,.2,1),color .45s ease;transition-delay:0s,calc(var(--i)*40ms),calc(var(--i)*40ms)}
-.sw:active{transform:scale(.97);transition:transform 80ms ease-out}
-.sw-hex{font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.still .sw{animation:none}
-.sw:hover,.sw:focus-within{transform:scale(1.02)}
-.sw-copy{flex:1;min-width:0;border:0;background:none;display:flex;align-items:flex-end;padding:18px;text-align:left;font:700 18px "DM Sans",sans-serif;border-radius:inherit;color:inherit}
-.sw-copy small{display:block;font-weight:500;opacity:.8;font-size:13px}
-.sw-tools{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:opacity .2s}
-.sw:hover .sw-tools,.sw:focus-within .sw-tools,.sw.locked .sw-tools{opacity:1}
-@media (hover:none){.sw-tools{opacity:1}}
-.sw-btn{width:34px;height:34px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:inherit;background:color-mix(in srgb,currentColor 16%,transparent);transition:background .15s}
-.sw-btn:hover{background:color-mix(in srgb,currentColor 28%,transparent)}
-.sw-btn svg{width:17px;height:17px}
-.sw.locked .lk{background:color-mix(in srgb,currentColor 30%,transparent)}
-.s0{grid-column:3/5;grid-row:2/4}.s1{grid-column:1/3;grid-row:3}.s2{grid-column:1;grid-row:4}
+.s0{grid-column:3/5;grid-row:1/4}.s1{grid-column:1/3;grid-row:3}.s2{grid-column:1;grid-row:4}
 .s3{grid-column:2;grid-row:4}.s4{grid-column:3/5;grid-row:4}
-.n3 .s0{grid-column:3/5;grid-row:2/5}.n3 .s1{grid-column:1/3;grid-row:3}.n3 .s2{grid-column:1/3;grid-row:4}
-.n8 .s0{grid-column:3/5;grid-row:2}.n8 .s1{grid-column:1/3;grid-row:3}.n8 .s2{grid-column:3;grid-row:3}.n8 .s3{grid-column:4;grid-row:3}
+.n3 .s0{grid-column:3/5;grid-row:1/5}.n3 .s1{grid-column:1/3;grid-row:3}.n3 .s2{grid-column:1/3;grid-row:4}
+.n8 .s0{grid-column:3/5;grid-row:1/3}.n8 .s1{grid-column:1/3;grid-row:3}.n8 .s2{grid-column:3;grid-row:3}.n8 .s3{grid-column:4;grid-row:3}
 .n8 .s4{grid-column:1;grid-row:4}.n8 .s5{grid-column:2;grid-row:4}.n8 .s6{grid-column:3;grid-row:4}.n8 .s7{grid-column:4;grid-row:4}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
-.drag .thumb{border-color:#8C7BFF;color:var(--ink)}
-/* tools float on a glass bar at the bottom, content scrolls underneath */
-.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px;border-radius:999px;
-background:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 18px 44px -20px rgba(20,15,50,.45);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+/* tools float on a frosted grey capsule at the bottom, like the page index at the top */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px);padding:5px;border-radius:var(--r-lg);color:#fff;
+background:var(--dock);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
 overflow-x:auto;scrollbar-width:none;animation:dockIn var(--spring-smooth-dur) var(--spring-smooth) .25s both;transition:transform var(--spring-smooth-dur) var(--spring-smooth),opacity .25s}
 .dock::-webkit-scrollbar{display:none}.dock>*{flex:none}
 @keyframes dockIn{from{opacity:0;transform:translate(-50%,24px) scale(.94)}}
 body.dimmed .dock{opacity:0;transform:translate(-50%,24px) scale(.96);pointer-events:none}
-/* back to top: a small glass button in the corner, shown once you have scrolled down */
-.to-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:21;width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;color:var(--ink);
-background:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 14px 34px -16px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+/* back to top: a small frosted button in the corner, shown once you have scrolled down */
+.to-top{position:fixed;right:clamp(16px,2.4vw,32px);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:21;width:44px;height:44px;border-radius:var(--r-md);border:0;padding:0;display:grid;place-items:center;color:#fff;
+background:var(--dock);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
 opacity:0;transform:translateY(16px) scale(.85);pointer-events:none;transition:opacity .2s ease,transform var(--spring-snappy-dur) var(--spring-snappy)}
-.to-top svg{width:22px;height:22px}
+.to-top svg{width:19px;height:19px}
 .to-top.show{opacity:1;transform:none;pointer-events:auto;transition:opacity .25s ease,transform var(--spring-smooth-dur) var(--spring-smooth)}
 .to-top.show:hover{transform:translateY(-2px)}
 .to-top.show:active{transform:scale(.92);transition:transform 80ms ease-out}
 body.dimmed .to-top{opacity:0;pointer-events:none}
 @media (max-width:1100px){.to-top{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-transparency:reduce){.to-top{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
-.dock .btn:not(.primary),.dock .seg,.dock .sel select{background:color-mix(in srgb,var(--surface) 55%,transparent);border-color:transparent}
-.dock .btn:not(.primary):hover,.dock .sel select:hover{border-color:var(--line)}
+@media (prefers-reduced-transparency:reduce){.to-top{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.dock .btn:not(.primary),.dock .seg,.dock .sel select{background:var(--dock-item);border-color:transparent;color:#fff}
+.dock .btn:not(.primary):hover,.dock .sel select:hover{border-color:transparent;background:rgba(255,255,255,.18)}
+.dock .btn.primary{background:#fff;color:#161616;border-color:#fff}
+.dock .seg-l,.dock .seg button{color:rgba(255,255,255,.6)}.dock .seg button:hover{color:#fff}.dock .seg button[aria-pressed="true"]{background:var(--dock-on);color:#fff}
 main{padding-bottom:110px}
+main>.sec:first-of-type{margin-top:0}
 body{--toast-bottom:92px}
-@media (prefers-reduced-transparency:reduce){.dock{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (max-width:760px){.dock{left:12px;right:12px;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
-.sel{position:relative;display:inline-flex}
-.sel svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none}
-.sel select{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);padding:9px 34px 9px 39px;border-radius:999px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
-.sel select:hover{border-color:var(--ink)}
-.recent{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13px;font-weight:700;color:var(--muted)}
-.mini{display:flex;width:72px;height:24px;padding:0;border-radius:999px;overflow:hidden;border:1.5px solid var(--line);background:none;transition:transform .15s}
-.mini{transition:transform var(--spring-snappy-dur) var(--spring-snappy)}.mini:hover{transform:translateY(-2px)}.mini i{flex:1}
-.base-dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:1.5px solid var(--line)}
-.explore{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
-.ex{display:flex;flex-direction:column;gap:4px;padding:10px 10px 20px;color:inherit;text-decoration:none;transition:transform var(--spring-smooth-dur) var(--spring-smooth),box-shadow .25s,background .3s,border-color .3s}
-.ex:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px color-mix(in srgb,var(--ink) 55%,transparent)}
-.ex strong{font:800 19px "Bricolage Grotesque",sans-serif;padding:10px 10px 0;letter-spacing:-.01em}
-.ex span{color:var(--muted);font-size:14px;padding:0 10px}
-.ex-vis{height:120px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;transition:background .3s}
-.ex-pv{background:color-mix(in srgb,var(--a3) 22%,var(--surface))}
-.ex-pv i{width:18%;max-width:46px;height:70%;border-radius:12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
-.ex-pv i:nth-child(2n){height:50%}
-.ex-cx b{font:800 46px/1 "Bricolage Grotesque",sans-serif}.ex-cx em{font-style:normal;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.25)}
-.ideas-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 24px}
-.search{border:1.5px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 14px center/17px;color:var(--ink);border-radius:999px;padding:9px 16px 9px 40px;font:500 15px "DM Sans",sans-serif;width:min(100%,340px)}
-.search:focus{outline:none;border-color:#8C7BFF}
-.find{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+@media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:760px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
+.base-dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+/* search spans the full row; color dots and filter chips sit underneath */
+.ideas-tools{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:-6px 0 24px}
+.search{border:1px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6A80' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 14px center/17px;color:var(--ink);border-radius:var(--r-md);padding:9px 16px 9px 40px;font:400 14px Inter,system-ui,sans-serif;width:100%}
+.search:focus{outline:none;border-color:var(--ink)}
+.find{display:flex;flex-direction:column;align-items:stretch;gap:14px}
 .cdots{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-.cdot{width:26px;height:26px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.cdot{width:24px;height:24px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
 .cdot:hover{transform:scale(1.15)}
 .cdot:active{transform:scale(.9);transition:transform 80ms ease-out}
 .cdot[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 20px}
-/* palette card: one calm surface, a seamless color strip with concentric corners (24 = 18 + 6), quiet text */
-.pal{--pad:6px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:var(--pad);
-box-shadow:0 1px 2px rgba(20,15,50,.04);animation:rise var(--spring-smooth-dur) var(--spring-smooth) both;
-transition:transform var(--spring-smooth-dur) var(--spring-smooth),box-shadow .35s ease,background .4s ease,border-color .4s ease}
-.pal:hover,.pal:focus-within{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,15,50,.05),0 18px 40px -18px rgba(20,15,50,.3)}
-:root[data-theme="dark"] .pal:hover,:root[data-theme="dark"] .pal:focus-within{box-shadow:0 18px 44px -16px rgba(0,0,0,.7)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pal:hover,:root:not([data-theme="light"]) .pal:focus-within{box-shadow:0 18px 44px -16px rgba(0,0,0,.7)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 20px}
+/* palette card: a square-cornered color strip with its name and tags underneath, nothing else */
+.pal{min-width:0;animation:rise var(--spring-smooth-dur) var(--spring-smooth) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.strip{position:relative;display:flex;height:140px;border-radius:18px;overflow:hidden;isolation:isolate}
-.strip::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.18);pointer-events:none}
+.strip{position:relative;display:flex;height:clamp(150px,13vw,190px);border-radius:0;overflow:hidden;isolation:isolate}
 .strip button{flex:1 1 0;min-width:0;border:0;border-radius:0;padding:0 0 10px 10px;display:flex;align-items:flex-end;justify-content:flex-start;
-font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;
+font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.02em;white-space:nowrap;overflow:hidden;
 transition:flex-grow var(--spring-smooth-dur) var(--spring-smooth),background-color .6s ease}
 .strip button span{opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform var(--spring-snappy-dur) var(--spring-snappy)}
 .strip:hover button{flex-grow:.8}
@@ -133,9 +92,9 @@ transition:flex-grow var(--spring-smooth-dur) var(--spring-smooth),background-co
 .strip button:hover span,.strip button:focus-visible span,.strip button.copied span{opacity:1;transform:none}
 .strip button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 .strip button:active span{transform:scale(.94);transition:transform 80ms ease-out}
-.meta{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;align-items:center;column-gap:0;padding:12px 4px 6px 10px}
-.meta>strong,.meta>.nm-in{grid-column:1;grid-row:1;min-width:0;font:600 16px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta>small{grid-column:1;grid-row:2;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.4;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;align-items:center;column-gap:0;padding:10px 0 0}
+.meta>strong,.meta>.nm-in{grid-column:1;grid-row:1;min-width:0;font:500 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta>small{grid-column:1;grid-row:2;min-width:0;color:var(--muted);font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta>.ic{grid-row:1/span 2;width:32px;height:32px}
 .meta>.ic svg{width:17px;height:17px}
 @media (hover:hover){
@@ -143,82 +102,26 @@ transition:flex-grow var(--spring-smooth-dur) var(--spring-smooth),background-co
   .pal:hover .meta>.ic,.pal:focus-within .meta>.ic,.meta>.save[aria-pressed="true"]{opacity:1;transform:none}
 }
 .nm-in{color:inherit;background:none;border:1px solid transparent;border-radius:8px;padding:0 5px;margin-left:-6px}
-.nm-in:hover{border-color:var(--line)}.nm-in:focus{outline:none;border-color:#8C7BFF}
+.nm-in:hover{border-color:var(--line)}.nm-in:focus{outline:none;border-color:var(--ink)}
 .save[aria-pressed="true"]{color:#F0506E}.save[aria-pressed="true"] svg{fill:currentColor}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .more-wrap{text-align:center;margin-top:32px}
-dialog{border:1.5px solid var(--line);border-radius:28px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);box-shadow:0 30px 60px -36px rgba(0,0,0,.45)}
 dialog.wide{width:min(980px,calc(100% - 32px))}
-dialog::backdrop{background:rgba(18,16,28,.45);backdrop-filter:blur(4px)}
+dialog::backdrop{background:rgba(10,10,10,.42)}
 .dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 0 24px}
-.dlg-head h3{margin:0;font:800 22px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+.dlg-head h3{margin:0;font:400 22px Inter,system-ui,sans-serif;letter-spacing:-.02em}
 .dlg-body{padding:16px 24px 24px}
-.cd-hero{border-radius:20px;padding:20px;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.cd-hero strong{font:800 32px/1.1 "Bricolage Grotesque",sans-serif}.cd-hero span{opacity:.8;font-weight:500}
-.cd-rows{margin:16px 0;display:grid;gap:6px}
-.cd-row{display:flex;align-items:center;gap:12px;padding:4px 4px 4px 14px;border:1.5px solid var(--line);border-radius:14px}
-.cd-row span{width:48px;font-size:13px;font-weight:700;color:var(--muted)}.cd-row code{flex:1;font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.shades{display:flex;border-radius:14px;overflow:hidden;height:52px;margin-bottom:14px}
-.shades button{flex:1;min-width:0;border:0;padding:0;transition:flex .2s}.shades button:hover,.shades button:focus-visible{flex:2;outline-offset:-3px}
-.cd-contrast{margin:0 0 16px;font-size:14px;color:var(--muted)}.cd-contrast b{color:var(--ink)}
 .cd-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.color-in{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
-input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border-radius:14px;padding:3px;background:var(--surface);cursor:pointer}
 #exFmt{margin-bottom:14px}
-.pick-wrap{position:relative;display:flex;justify-content:center;background:color-mix(in srgb,var(--ink) 5%,var(--surface));border-radius:18px;overflow:hidden}
-#pickCv{display:block;max-width:100%;max-height:58vh;width:auto;height:auto;cursor:crosshair}
-.loupe{position:absolute;width:56px;height:56px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;transform:translate(-50%,-130%)}
-.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.slot{width:52px;height:52px;border-radius:16px;border:0;padding:0;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:transform .15s}
-.slot:hover{transform:translateY(-2px)}.slot[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:3px}.slot svg{width:18px;height:18px}
 .keys-list{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;margin:0}
 .keys-list dt{text-align:right;white-space:nowrap}.keys-list dd{margin:0;color:var(--muted)}
 .keys-list kbd{font-size:12px;padding:3px 8px;opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
-@media (max-width:860px){.explore{grid-template-columns:1fr}}
-@media (max-width:680px){
-.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(120px,auto)}
-.bento .tile{grid-column:auto;grid-row:auto;padding:18px}
-.title{grid-column:span 2!important;order:1;gap:28px}
-.thumb{grid-column:span 2!important;order:3}
-.bento .sw{order:4;padding:0}
-.bento .s0{grid-column:span 2;grid-row:span 2}
-.n3 .s0{grid-row:auto}.n8 .s7{grid-column:span 2}}
 </style>
 </head>
 <body data-nav="full">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<filter id="cb-protan" color-interpolation-filters="sRGB"><feColorMatrix values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
-<filter id="cb-deutan" color-interpolation-filters="sRGB"><feColorMatrix values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
-<filter id="cb-tritan" color-interpolation-filters="sRGB"><feColorMatrix values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
-<filter id="cb-achroma" color-interpolation-filters="sRGB"><feColorMatrix values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/></filter>
-</defs></svg>
 <main id="main">
-  <header class="top"><a class="logo" href="welcome.html" data-page="welcome.html" aria-label="Tinto welcome page"><svg class="tc" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="tc-m"><rect width="48" height="48" fill="#fff"/><path d="M18.6 7.6h19.8a1.9 1.9 0 0 1 1.9 1.9v22.9a1.9 1.9 0 0 1-1.9 1.9H18.6a1.9 1.9 0 0 1-1.9-1.9V9.5a1.9 1.9 0 0 1 1.9-1.9Z" fill="#000"/></mask></defs><path class="tc-body" d="M14.5 4H40a3.5 3.5 0 0 1 3.5 3.5V36l-7 7.5H9.5A3.5 3.5 0 0 1 6 40V12.5Z" mask="url(#tc-m)"/><path class="tc-swatch" d="M18.6 7.6h19.8a1.9 1.9 0 0 1 1.9 1.9v22.9a1.9 1.9 0 0 1-1.9 1.9H18.6a1.9 1.9 0 0 1-1.9-1.9V9.5a1.9 1.9 0 0 1 1.9-1.9Z" fill="none"/><g class="tc-face"><path class="tc-eyes" d="M21.6 18.6a2.6 2.6 0 0 1 5 0M30.4 18.6a2.6 2.6 0 0 1 5 0" fill="none" stroke-width="2" stroke-linecap="round"/><path class="tc-mouth" d="M22.4 22.4c4 1.9 8.2 1.9 12.2 0 .7-.3 1.4.4 1.1 1.1-1.2 3.1-4 5.1-7.2 5.1s-6-2-7.2-5.1c-.3-.7.4-1.4 1.1-1.1Z"/></g></svg><span>Tinto</span></a><button class="theme" id="random" type="button" aria-label="Surprise me: shuffle the palette" title="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button><button class="theme" id="theme" type="button"></button></header>
-  <div class="bento" id="bento">
-    <section class="tile title">
-      <div>
-        <h1>Pull a palette from any photo.</h1>
-        <p class="lead">Upload an image and get colors with hex codes. Click a color to copy it, or lock the ones you love and shuffle the rest.</p>
-      </div>
-    </section>
-    <div class="tile thumb" id="thumb">
-      <div class="dz-ico" id="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
-      <div class="dz-txt"><strong id="dzTitle">Drop an image here</strong><span id="dzSub">or choose one from your device</span></div>
-      <div class="dz-btns"><button class="btn" id="pickBtn" type="button" hidden><i data-ico="pipette"></i>Pick colors</button><button class="btn primary" id="upload" type="button">Upload a photo</button></div>
-    </div>
-  </div>
-  <div class="recent" id="recent" hidden><span>Recent</span><div class="chips" id="recentList"></div></div>
-  <p class="hint" id="hint">Press Space to shuffle, lock colors you like, or press ? for shortcuts. Your image stays on your device.</p>
-
-  <section class="sec" aria-labelledby="exploreTitle">
-    <div class="sec-head"><div><h2 id="exploreTitle">Take it further</h2><p>Test your palette in detail. These pages are also in the menu at the top.</p></div></div>
-    <div class="explore">
-      <a class="tile ex" href="preview.html" data-page="preview.html"><div class="ex-vis ex-pv" id="exPv"></div><strong>See it in action</strong><span>Your colors on a website, an app and a poster, plus how they hold up in sunlight, at night and in print.</span></a>
-      <a class="tile ex" href="gradient.html" data-page="gradient.html"><div class="ex-vis" id="exGrad"></div><strong>Gradient</strong><span>Build smooth gradients, compare blending modes and download wallpapers.</span></a>
-      <a class="tile ex" href="contrast.html" data-page="contrast.html"><div class="ex-vis ex-cx" id="exCx"></div><strong>Contrast check</strong><span>Readability scores for every pair, real-world tests and one-click fixes.</span></a>
-    </div>
-  </section>
-
+  <header class="top"><a class="logo" href="index.html" data-page="index.html" aria-label="OrangeColor home"><svg class="tc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF7A2F"/></svg><span>OrangeColor</span></a><button class="theme" id="random" type="button" aria-label="Surprise me: shuffle the palette" title="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button><button class="theme" id="theme" type="button"></button></header>
   <section class="sec" aria-labelledby="matchTitle">
     <div class="sec-head"><div><h2 id="matchTitle">Matches for your palette</h2><p id="matchSub">Color harmonies built from your palette.</p></div></div>
     <div class="grid" id="matches"></div>
@@ -237,21 +140,8 @@ input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border
   <button class="btn" id="savePal" type="button" title="Save (S)"><i data-ico="heart"></i>Save</button>
   <button class="btn" id="share" type="button" title="Copy share link (L)"><i data-ico="link"></i>Share</button>
   <button class="btn" id="exportBtn" type="button" title="Export (E)"><i data-ico="download"></i>Export</button>
-  <label class="sel"><i data-ico="eye"></i><select id="cb" aria-label="Simulate color vision"><option value="">Normal vision</option><option value="protan">Protanopia (no red)</option><option value="deutan">Deuteranopia (no green)</option><option value="tritan">Tritanopia (no blue)</option><option value="achroma">Achromatopsia (no color)</option></select></label>
   <button class="btn" id="keys" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-ico="keys"></i></button>
 </div>
-
-<dialog id="colorDlg" aria-labelledby="cdTitle"><div class="dlg">
-  <div class="dlg-head"><h3 id="cdTitle">Color</h3><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
-  <div class="dlg-body">
-    <div class="cd-hero" id="cdHero"><strong id="cdHex"></strong><span id="cdName"></span></div>
-    <div class="cd-rows" id="cdRows"></div>
-    <p class="lbl">Tints and shades · click to copy</p>
-    <div class="shades" id="cdShades"></div>
-    <p class="cd-contrast" id="cdContrast"></p>
-    <div class="cd-foot"><label class="color-in"><input type="color" id="cdPick">Adjust color</label><button class="btn" id="cdLock" type="button"></button></div>
-  </div>
-</div></dialog>
 
 <dialog id="exportDlg" aria-labelledby="exTitle"><div class="dlg">
   <div class="dlg-head"><h3 id="exTitle">Export palette</h3><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
@@ -259,16 +149,6 @@ input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border
     <div class="chips" id="exFmt" role="group" aria-label="Code format"></div>
     <pre class="code" id="exCode"></pre>
     <div class="cd-foot"><button class="btn primary" id="exCopy" type="button"><i data-ico="copy"></i>Copy code</button><button class="btn" id="exPng" type="button"><i data-ico="download"></i>PNG image</button><button class="btn" id="exAse" type="button"><i data-ico="download"></i>Adobe swatches (.ase)</button></div>
-  </div>
-</div></dialog>
-
-<dialog id="pickDlg" class="wide" aria-labelledby="pkTitle"><div class="dlg">
-  <div class="dlg-head"><h3 id="pkTitle">Pick colors from your photo</h3><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
-  <div class="dlg-body">
-    <p class="lbl">Choose a slot below, then click anywhere on the photo. Locked slots are skipped.</p>
-    <div class="pick-wrap" id="pickWrap"><canvas id="pickCv"></canvas><div class="loupe" id="loupe" hidden></div></div>
-    <div class="slots" id="slots"></div>
-    <div class="cd-foot" style="margin-top:18px"><button class="btn primary" type="button" data-close>Done</button></div>
   </div>
 </div></dialog>
 
@@ -283,7 +163,6 @@ input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border
     <dt><kbd>S</kbd></dt><dd>Save the palette</dd>
     <dt><kbd>L</kbd></dt><dd>Copy a share link</dd>
     <dt><kbd>E</kbd></dt><dd>Export</dd>
-    <dt><kbd>P</kbd></dt><dd>Pick colors from your photo</dd>
     <dt><kbd>?</kbd></dt><dd>Show these shortcuts</dd>
     <dt><kbd>Esc</kbd></dt><dd>Close a window</dd>
   </dl></div>
@@ -291,24 +170,21 @@ input[type="color"]{width:44px;height:44px;border:1.5px solid var(--line);border
 
 <button class="to-top" id="toTopBtn" type="button" aria-label="Back to top" title="Back to top"><i data-ico="apply"></i></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="file" accept="image/*" hidden>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 var hex=SW.hex,rgb=SW.rgb,toHsl=SW.toHsl,mk=SW.mk,lum=SW.lum,chroma=SW.chroma,ratio=SW.ratio,onColor=SW.onColor,rnd=SW.rnd,
   normHex=SW.normHex,dist=SW.dist,colorName=SW.colorName,palette=SW.palette,toast=SW.toast,copy=SW.copy,download=SW.download,I=SW.I;
 SW.initChrome();
-var fromLink=!!SW.readHash();
 var colors=SW.getPalette();
 var locks=colors.map(function(){return false});
-var hist=[],photo=null;
+var hist=[];
 
 /* ---------- state changes ---------- */
 function fitLocks(){locks=colors.map(function(_,i){return !!locks[i]})}
 function pushHist(){var k=colors.join();if(!hist.length||hist[hist.length-1].join()!==k)hist.push(colors.slice());if(hist.length>40)hist.shift()}
 function setColors(c){pushHist();colors=c.slice();locks=colors.map(function(){return false});render()}
 function undo(){if(!hist.length){toast('Nothing to undo');return}colors=hist.pop();fitLocks();render();toast('Undone')}
-function setHint(t){$('hint').textContent=t}
 function shuffle(){
   if(locks.every(Boolean)){toast('All colors are locked');return}
   var anchor=colors.filter(function(c,i){return locks[i]})[0],b=anchor?toHsl(anchor):[rnd(0,360),rnd(45,80)];
@@ -316,139 +192,27 @@ function shuffle(){
   pushHist();
   colors=colors.map(function(c,i){return locks[i]?c:fresh[i]});
   render();
-  setHint(locks.some(Boolean)?'Shuffled around your locked colors.':'Shuffled. Lock colors you like with the padlock, then shuffle again.');
+  toast(locks.some(Boolean)?'Shuffled around your locked colors':'Shuffled');
 }
 function toggleLock(i){
   locks[i]=!locks[i];
-  var t=$('bento').querySelector('.s'+i);
-  if(t){t.classList.toggle('locked',locks[i]);var b=t.querySelector('.lk');b.innerHTML=locks[i]?I.lock:I.unlock;b.setAttribute('aria-pressed',locks[i]);b.setAttribute('aria-label',(locks[i]?'Unlock':'Lock')+' color '+(i+1))}
   toast(locks[i]?'Color '+(i+1)+' locked':'Color '+(i+1)+' unlocked');
 }
 function setCount(n){
   if(n===colors.length)return;
   var next;
-  if(photo){var ex=extract(photo,n);next=ex.map(function(c,i){return i<colors.length&&locks[i]?colors[i]:c})}
-  else if(n<colors.length)next=colors.slice(0,n);
+  if(n<colors.length)next=colors.slice(0,n);
   else{var b=toHsl(colors[0]);next=palette(b[0],Math.min(Math.max(b[1],35),80),n,0).map(function(c,i){return i<colors.length?colors[i]:c})}
   pushHist();colors=next;fitLocks();render();
 }
 
 /* ---------- main render ---------- */
-function render(quiet){
-  var bento=$('bento'),tiles=bento.querySelectorAll('.sw');
-  if(tiles.length!==colors.length){
-    /* the layout changes shape, so rebuild the tiles and let them settle in */
-    [].slice.call(tiles).forEach(function(x){x.remove()});
-    bento.className='bento n'+colors.length+(quiet?' still':'');
-    colors.forEach(function(c,i){
-      var t=document.createElement('div');
-      t.className='tile sw s'+i;t.style.setProperty('--i',i);
-      t.innerHTML='<button type="button" class="sw-copy"><span><b class="sw-hex"></b><small></small></span></button>'+
-        '<div class="sw-tools"><button type="button" class="sw-btn lk"></button><button type="button" class="sw-btn inf" title="Details">'+I.info+'</button></div>';
-      t.querySelector('.sw-copy').onclick=function(){copy(colors[i],'Copied '+colors[i])};
-      t.querySelector('.lk').onclick=function(){toggleLock(i)};
-      t.querySelector('.inf').onclick=function(){openColor(i)};
-      bento.appendChild(t);
-    });
-    tiles=bento.querySelectorAll('.sw');
-  }else bento.classList.add('still');
-  /* same layout: colors morph in place, so a shuffle flows instead of flashing */
-  colors.forEach(function(c,i){
-    var t=tiles[i],lk=t.querySelector('.lk');
-    t.classList.toggle('locked',!!locks[i]);t.style.backgroundColor=c;t.style.color=onColor(c);
-    t.querySelector('.sw-copy').setAttribute('aria-label','Copy '+c);
-    t.querySelector('.sw-hex').textContent=c;t.querySelector('small').textContent=colorName(c);
-    t.querySelector('.inf').setAttribute('aria-label','Details for '+c);
-    lk.innerHTML=locks[i]?I.lock:I.unlock;lk.setAttribute('aria-pressed',!!locks[i]);
-    lk.setAttribute('aria-label',(locks[i]?'Unlock':'Lock')+' color '+(i+1));lk.title='Lock (Shift+'+(i+1)+')';
-  });
+function render(){
   [].forEach.call($('count').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-n')===colors.length)});
   $('undo').disabled=!hist.length;
   SW.setPalette(colors);
-  renderMatches();renderExplore();renderRecent();
+  renderMatches();
 }
-function renderRecent(){
-  var box=$('recentList'),seen={},list=[],cur=colors.join();
-  for(var i=hist.length-1;i>=0&&list.length<10;i--){var k=hist[i].join();if(!seen[k]&&k!==cur){seen[k]=1;list.push(hist[i])}}
-  $('recent').hidden=!list.length;box.textContent='';
-  list.forEach(function(p){
-    var b=document.createElement('button');b.type='button';b.className='mini';b.title='Restore this palette';b.setAttribute('aria-label','Restore '+p.join(', '));
-    b.innerHTML=p.map(function(c){return '<i style="background:'+c+'"></i>'}).join('');
-    b.onclick=function(){setColors(p);toast('Restored')};box.appendChild(b);
-  });
-}
-function renderExplore(){
-  $('exPv').innerHTML=colors.slice(0,5).map(function(c){return '<i style="background:'+c+'"></i>'}).join('');
-  $('exGrad').style.background='linear-gradient(120deg in oklab, '+colors.join(', ')+')';
-  var best=null;
-  colors.forEach(function(a){colors.forEach(function(b){var r=ratio(a,b);if(a!==b&&(!best||r>best.r))best={f:a,b:b,r:r}})});
-  if(!best)best={f:onColor(colors[0]),b:colors[0],r:ratio(onColor(colors[0]),colors[0])};
-  $('exCx').style.background=best.b;$('exCx').style.color=best.f;
-  $('exCx').innerHTML='<b>Aa</b><em>'+best.r.toFixed(1)+':1</em>';
-}
-
-/* ---------- color details ---------- */
-var cdIndex=0,cdPushed=false;
-function openColor(i){cdIndex=i;cdPushed=false;fillColor();SW.openDialog($('colorDlg'))}
-function fillColor(){
-  var c=colors[cdIndex],r=rgb(c),h=toHsl(c),k=1-Math.max.apply(0,r)/255;
-  var cmyk=r.map(function(v){return k>=1?0:Math.round((1-v/255-k)/(1-k)*100)}).concat(Math.round(k*100));
-  $('cdTitle').textContent='Color '+(cdIndex+1);
-  $('cdHero').style.background=c;$('cdHero').style.color=onColor(c);$('cdHex').textContent=c;$('cdName').textContent=colorName(c);
-  var rows=$('cdRows');rows.textContent='';
-  [['HEX',c],['RGB','rgb('+r.join(', ')+')'],['HSL','hsl('+Math.round(h[0])+', '+Math.round(h[1])+'%, '+Math.round(h[2])+'%)'],['CMYK',cmyk.join('%, ')+'%']].forEach(function(row){
-    var d=document.createElement('div');d.className='cd-row';d.innerHTML='<span>'+row[0]+'</span><code></code><button type="button" class="ic" aria-label="Copy '+row[0]+'">'+I.copy+'</button>';
-    d.querySelector('code').textContent=row[1];d.querySelector('button').onclick=function(){copy(row[1],'Copied '+row[1])};rows.appendChild(d);
-  });
-  var sh=$('cdShades');sh.textContent='';
-  [95,87,78,68,58,48,38,28,18,10].forEach(function(l){
-    var v=mk(h[0],h[1],l),b=document.createElement('button');b.type='button';b.style.background=v;b.title=v;b.setAttribute('aria-label','Copy '+v);
-    b.onclick=function(){copy(v,'Copied '+v)};sh.appendChild(b);
-  });
-  $('cdContrast').innerHTML='Contrast on white <b>'+ratio(c,'#FFFFFF').toFixed(2)+':1</b> · on black <b>'+ratio(c,'#000000').toFixed(2)+':1</b>';
-  $('cdPick').value=c.toLowerCase();
-  $('cdLock').innerHTML=(locks[cdIndex]?I.lock+'Locked':I.unlock+'Lock this color');
-}
-$('cdPick').oninput=function(e){if(!cdPushed){pushHist();cdPushed=true}colors[cdIndex]=e.target.value.toUpperCase();render(true);fillColor()};
-$('cdLock').onclick=function(){toggleLock(cdIndex);fillColor()};
-
-/* ---------- pick from photo ---------- */
-var pickActive=0,pickPushed=false;
-function openPick(){
-  if(!photo){toast('Upload a photo first');return}
-  var cv=$('pickCv'),k=Math.min(1,1400/Math.max(photo.naturalWidth,photo.naturalHeight));
-  cv.width=Math.max(1,Math.round(photo.naturalWidth*k));cv.height=Math.max(1,Math.round(photo.naturalHeight*k));
-  cv.getContext('2d',{willReadFrequently:true}).drawImage(photo,0,0,cv.width,cv.height);
-  pickActive=Math.max(0,locks.indexOf(false));pickPushed=false;renderSlots();SW.openDialog($('pickDlg'));
-}
-function renderSlots(){
-  var box=$('slots');box.textContent='';
-  colors.forEach(function(c,i){
-    var b=document.createElement('button');b.type='button';b.className='slot';b.style.background=c;b.style.color=onColor(c);
-    b.setAttribute('aria-pressed',i===pickActive);b.setAttribute('aria-label','Slot '+(i+1)+', '+c+(locks[i]?', locked':''));
-    b.innerHTML=locks[i]?I.lock:'';b.onclick=function(){pickActive=i;renderSlots()};box.appendChild(b);
-  });
-}
-function sampleAt(e){
-  var cv=$('pickCv'),r=cv.getBoundingClientRect();
-  var x=Math.min(cv.width-2,Math.max(1,Math.floor((e.clientX-r.left)*cv.width/r.width))),y=Math.min(cv.height-2,Math.max(1,Math.floor((e.clientY-r.top)*cv.height/r.height)));
-  var d=cv.getContext('2d').getImageData(x-1,y-1,3,3).data,s=[0,0,0];
-  for(var i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2]}
-  return hex(s[0]/9,s[1]/9,s[2]/9);
-}
-$('pickCv').onpointermove=function(e){
-  var w=$('pickWrap').getBoundingClientRect(),l=$('loupe');
-  l.hidden=false;l.style.left=(e.clientX-w.left)+'px';l.style.top=(e.clientY-w.top)+'px';l.style.background=sampleAt(e);
-};
-$('pickCv').onpointerleave=function(){$('loupe').hidden=true};
-$('pickCv').onclick=function(e){
-  if(locks[pickActive]){toast('That slot is locked');return}
-  if(!pickPushed){pushHist();pickPushed=true}
-  var c=sampleAt(e);colors[pickActive]=c;render(true);
-  for(var j=1;j<=colors.length;j++){var nx=(pickActive+j)%colors.length;if(!locks[nx]){pickActive=nx;break}}
-  renderSlots();toast('Picked '+c);
-};
-$('pickBtn').onclick=function(e){e.stopPropagation();openPick()};
 
 /* ---------- export ---------- */
 var exFmt='css',FORMATS=[['css','CSS'],['scss','SCSS'],['tw4','Tailwind v4'],['tw3','Tailwind v3'],['json','JSON']];
@@ -459,7 +223,7 @@ function exportCode(){
   if(exFmt==='scss')return line(function(n,c){return '$'+n+': '+c+';'});
   if(exFmt==='tw4')return '/* your main CSS file */\n@theme {\n'+line(function(n,c){return '  --color-'+n+': '+c+';'})+'\n}';
   if(exFmt==='tw3')return '// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n'+line(function(n,c){return "        '"+n+"': '"+c+"',"})+'\n      }\n    }\n  }\n};';
-  return JSON.stringify({name:'Tinto palette',colors:colors.map(function(c){return {name:colorName(c),hex:c,rgb:rgb(c)}})},null,2);
+  return JSON.stringify({name:'OrangeColor palette',colors:colors.map(function(c){return {name:colorName(c),hex:c,rgb:rgb(c)}})},null,2);
 }
 function renderExport(){
   var box=$('exFmt');box.textContent='';
@@ -472,11 +236,11 @@ function png(){
   cv.width=W;cv.height=H;x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);
   colors.forEach(function(c,i){
     var X=pad+i*(bw+gap);x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(X,pad,bw,bh,28);else x.rect(X,pad,bw,bh);x.fill();
-    var fit=function(t,size,weight,color,y){x.font=weight+' '+size+'px "DM Sans", sans-serif';while(x.measureText(t).width>bw-6&&size>12){size--;x.font=weight+' '+size+'px "DM Sans", sans-serif'}x.fillStyle=color;x.fillText(t,X+2,y)};
-    fit(c,32,700,'#1E1D2B',pad+bh+52);fit(colorName(c),22,500,'#6B6A80',pad+bh+86);
+    var fit=function(t,size,weight,color,y){x.font=weight+' '+size+'px Inter,system-ui,sans-serif';while(x.measureText(t).width>bw-6&&size>12){size--;x.font=weight+' '+size+'px Inter,system-ui,sans-serif'}x.fillStyle=color;x.fillText(t,X+2,y)};
+    fit(c,32,600,'#1E1D2B',pad+bh+52);fit(colorName(c),22,500,'#6B6A80',pad+bh+86);
   });
-  x.font='700 20px "DM Sans", sans-serif';x.fillStyle='#9A99AE';x.textAlign='right';x.fillText('Made with Tinto',W-pad,H-36);
-  cv.toBlob(function(b){download('tinto-palette.png',b);toast('PNG downloaded')});
+  x.font='500 20px Inter,system-ui,sans-serif';x.fillStyle='#9A99AE';x.textAlign='right';x.fillText('Made with OrangeColor',W-pad,H-36);
+  cv.toBlob(function(b){download('orangecolor-palette.png',b);toast('PNG downloaded')});
 }
 function ase(){
   var blocks=colors.map(function(c){var nm=colorName(c);return {c:c,nm:nm,len:2+(nm.length+1)*2+4+12+2}});
@@ -495,16 +259,16 @@ function ase(){
 $('exportBtn').onclick=openExport;
 $('exCopy').onclick=function(){copy(exportCode(),'Code copied')};
 $('exPng').onclick=png;
-$('exAse').onclick=function(){download('tinto-palette.ase',new Blob([ase()],{type:'application/octet-stream'}));toast('Swatches downloaded')};
+$('exAse').onclick=function(){download('orangecolor-palette.ase',new Blob([ase()],{type:'application/octet-stream'}));toast('Swatches downloaded')};
 
 /* ---------- share ---------- */
 function share(){
   var url=location.href;
-  if(navigator.share&&window.matchMedia('(pointer: coarse)').matches)navigator.share({title:'Tinto palette',url:url}).catch(function(){});
+  if(navigator.share&&window.matchMedia('(pointer: coarse)').matches)navigator.share({title:'OrangeColor palette',url:url}).catch(function(){});
   else copy(url,'Share link copied');
 }
 $('share').onclick=share;
-window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join()!==colors.join()){hist.push(colors.slice());colors=h;fitLocks();render();setHint('Shared palette loaded.')}});
+window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join()!==colors.join()){hist.push(colors.slice());colors=h;fitLocks();render();toast('Shared palette loaded')}});
 
 /* ---------- palette cards ---------- */
 var saved=[];
@@ -526,7 +290,7 @@ function savePalette(){
 }
 $('savePal').onclick=savePalette;
 function iconBtn(icon,label,fn){var b=document.createElement('button');b.type='button';b.className='ic';b.innerHTML=icon;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b}
-function usePalette(p){setColors(p.c);setHint('Palette applied. Lock the colors you like and press Space to shuffle the rest.');window.scrollTo({top:0,behavior:'smooth'});toast('Applied '+p.n)}
+function usePalette(p){setColors(p.c);toast('Applied '+p.n)}
 function card(p,i,manage){
   var el=document.createElement('article');el.className='pal';el.style.animationDelay=(i%20)*30+'ms';
   var strip=document.createElement('div');strip.className='strip';
@@ -766,49 +530,6 @@ DOTS.forEach(function(k){
 });
 function syncDots(){var w=query.toLowerCase().split(/\s+/);[].forEach.call($('cdots').children,function(b){b.setAttribute('aria-pressed',w.indexOf(b.getAttribute('data-k'))>-1)})}
 
-/* ---------- photo ---------- */
-function extract(img,n){
-  var s=64,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,s/Math.max(w,h));
-  var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(w*k));cv.height=Math.max(1,Math.round(h*k));
-  var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,cv.width,cv.height);
-  var d=ctx.getImageData(0,0,cv.width,cv.height).data,bins={};
-  for(var i=0;i<d.length;i+=4){
-    if(d[i+3]<128)continue;
-    var key=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4),b=bins[key]||(bins[key]={n:0,r:0,g:0,b:0});
-    b.n++;b.r+=d[i];b.g+=d[i+1];b.b+=d[i+2];
-  }
-  var list=Object.keys(bins).map(function(k){var b=bins[k],r=b.r/b.n,g=b.g/b.n,bl=b.b/b.n,mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);
-    return {c:[r,g,bl],score:b.n*(1+(mx-mn)/255)}}).sort(function(a,b){return b.score-a.score});
-  var picked=[],th=70;
-  while(picked.length<n&&th>=0){
-    picked=[];
-    for(var j=0;j<list.length&&picked.length<n;j++){
-      var ok=picked.every(function(p){var dr=p.c[0]-list[j].c[0],dg=p.c[1]-list[j].c[1],db=p.c[2]-list[j].c[2];return Math.sqrt(dr*dr+dg*dg+db*db)>th});
-      if(ok)picked.push(list[j]);
-    }
-    th-=15;
-  }
-  while(picked.length<n)picked.push(picked[picked.length-1]||{c:[200,200,200]});
-  return picked.map(function(p){return hex(p.c[0],p.c[1],p.c[2])}).sort(function(a,b){var x=rgb(a),y=rgb(b);return (y[0]+y[1]+y[2])-(x[0]+x[1]+x[2])});
-}
-function load(file){
-  if(!file||file.type.indexOf('image/')!==0){toast('Choose an image file');return}
-  var fr=new FileReader();
-  fr.onload=function(){
-    var img=new Image();
-    img.onload=function(){
-      photo=img;pushHist();
-      var ex=extract(img,colors.length);colors=ex.map(function(c,i){return locks[i]?colors[i]:c});render();
-      $('ico').innerHTML='<img alt="Your uploaded image" src="'+fr.result+'">';$('dzTitle').textContent='Photo added';$('dzSub').textContent=file.name;$('upload').textContent='Change photo';
-      $('pickBtn').hidden=false;
-      setHint('Click any color to copy it, or use Pick colors to choose your own from the photo.');
-    };
-    img.onerror=function(){toast('Could not read that image')};
-    img.src=fr.result;
-  };
-  fr.readAsDataURL(file);
-}
-
 /* ---------- wiring ---------- */
 (function(){
   var btn=$('toTopBtn'),sec=$('ideaTitle').closest('section');
@@ -829,13 +550,6 @@ $('shuffle').onclick=shuffle;
 $('undo').onclick=undo;
 $('keys').onclick=function(){SW.openDialog($('keysDlg'))};
 [].forEach.call($('count').querySelectorAll('button'),function(b){b.onclick=function(){setCount(+b.getAttribute('data-n'))}});
-$('cb').onchange=function(e){$('main').className=e.target.value?'cb-'+e.target.value:''};
-$('thumb').onclick=function(){$('file').click()};
-$('file').onchange=function(e){load(e.target.files[0]);e.target.value=''};
-var app=document.body;
-['dragenter','dragover'].forEach(function(t){app.addEventListener(t,function(e){e.preventDefault();app.classList.add('drag')})});
-['dragleave','drop'].forEach(function(t){app.addEventListener(t,function(e){e.preventDefault();app.classList.remove('drag')})});
-app.addEventListener('drop',function(e){load(e.dataTransfer.files[0])});
 document.addEventListener('keydown',function(e){
   var t=e.target;
   if(t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;
@@ -850,12 +564,10 @@ document.addEventListener('keydown',function(e){
   else if(k==='s')savePalette();
   else if(k==='l')share();
   else if(k==='e')openExport();
-  else if(k==='p')openPick();
   else if(e.key==='?')SW.openDialog($('keysDlg'));
   else return;
   e.preventDefault();
 });
-if(fromLink)setHint('Shared palette loaded. Lock the colors you like and press Space to shuffle the rest.');
 render();renderIdeas();
 if(SW.go==='keys')SW.openDialog($('keysDlg'));
 if(SW.go==='export')openExport();

@@ -201,3 +201,10 @@ html.vt-theme::view-transition-old(tinto-top){display:none}
   .top{box-shadow:0 1px 0 var(--ink)}
   .lead,.sec-head p,.lbl{color:var(--ink)}
 }
+/* saved palettes button: a heart with a small count */
+.saved-btn{position:relative}
+.saved-btn .badge{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#FF7A2F;color:#fff;font:600 10px/17px Inter,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.saved-btn .badge[hidden]{display:none}
+.saved-btn.bump .badge{animation:bump .4s var(--spring-snappy)}
+@keyframes bump{40%{transform:scale(1.35)}}
+@media (max-width:400px){.top{gap:6px}.top .theme{width:36px;height:36px}}

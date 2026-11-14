@@ -61,12 +61,16 @@ body.dimmed .to-top{opacity:0;pointer-events:none}
 .dock .btn:not(.primary),.dock .seg,.dock .sel select{background:var(--dock-item);border-color:transparent;color:#fff}
 .dock .btn:not(.primary):hover,.dock .sel select:hover{border-color:transparent;background:rgba(255,255,255,.18)}
 .dock .btn.primary{background:#fff;color:#161616;border-color:#fff}
+.dock{gap:4px;padding:4px}.dock .btn.sq{padding:9px;width:38px;justify-content:center}.dock .seg button{min-width:30px}
 .dock .seg-l,.dock .seg button{color:rgba(255,255,255,.6)}.dock .seg button:hover{color:#fff}.dock .seg button[aria-pressed="true"]{background:var(--dock-on);color:#fff}
 main{padding-bottom:110px}
 main>.sec:first-of-type{margin-top:0}
 body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (max-width:760px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
+@media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
+@media (max-width:420px){.dock .btn.primary .lbl{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
+#savedDlg .dlg-body{padding-top:8px}#savedDlg .grid{gap:28px 20px}
+.saved-head{display:flex;align-items:center;gap:10px}.saved-head small{color:var(--muted);font-size:14px}
 .base-dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
 /* search spans the full row; color dots and filter chips sit underneath */
 .ideas-tools{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:-6px 0 24px}
@@ -134,13 +138,13 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
   </section>
 </main>
   <div class="dock" role="toolbar" aria-label="Palette tools">
-  <button class="btn primary" id="shuffle" type="button"><i data-ico="shuffle"></i>Shuffle <kbd>Space</kbd></button>
-  <div class="seg" id="count" role="group" aria-label="Number of colors"><span class="seg-l" aria-hidden="true">Colors</span><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button></div>
-  <button class="btn" id="undo" type="button" title="Undo (Z)"><i data-ico="undo"></i>Undo</button>
-  <button class="btn" id="savePal" type="button" title="Save (S)"><i data-ico="heart"></i>Save</button>
-  <button class="btn" id="share" type="button" title="Copy share link (L)"><i data-ico="link"></i>Share</button>
-  <button class="btn" id="exportBtn" type="button" title="Export (E)"><i data-ico="download"></i>Export</button>
-  <button class="btn" id="keys" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-ico="keys"></i></button>
+  <button class="btn primary" id="shuffle" type="button" title="Shuffle (Space)"><i data-ico="shuffle"></i><span class="lbl">Shuffle</span></button>
+  <div class="seg" id="count" role="group" aria-label="Number of colors" title="Number of colors"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button></div>
+  <button class="btn sq" id="undo" type="button" aria-label="Undo" title="Undo (Z)"><i data-ico="undo"></i></button>
+  <button class="btn sq" id="savePal" type="button" aria-label="Save palette" title="Save (S)"><i data-ico="heart"></i></button>
+  <button class="btn sq" id="share" type="button" aria-label="Copy share link" title="Copy share link (L)"><i data-ico="link"></i></button>
+  <button class="btn sq" id="exportBtn" type="button" aria-label="Export" title="Export (E)"><i data-ico="download"></i></button>
+  <button class="btn sq" id="keys" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-ico="keys"></i></button>
 </div>
 
 <dialog id="exportDlg" aria-labelledby="exTitle"><div class="dlg">
@@ -150,6 +154,11 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
     <pre class="code" id="exCode"></pre>
     <div class="cd-foot"><button class="btn primary" id="exCopy" type="button"><i data-ico="copy"></i>Copy code</button><button class="btn" id="exPng" type="button"><i data-ico="download"></i>PNG image</button><button class="btn" id="exAse" type="button"><i data-ico="download"></i>Adobe swatches (.ase)</button></div>
   </div>
+</div></dialog>
+
+<dialog id="savedDlg" class="wide" aria-labelledby="svTitle"><div class="dlg">
+  <div class="dlg-head"><div class="saved-head"><h3 id="svTitle">Saved palettes</h3><small id="svCount"></small></div><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
+  <div class="dlg-body"><div class="grid" id="savedGrid"></div></div>
 </div></dialog>
 
 <dialog id="keysDlg" aria-labelledby="kTitle"><div class="dlg">
@@ -274,7 +283,8 @@ window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join
 var saved=[];
 try{saved=JSON.parse(localStorage.getItem('tinto-saved'))||[]}catch(e){}
 if(!Array.isArray(saved))saved=[];
-function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}}
+function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved()}
+function bumpSaved(){var b=$('savedBtn');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 function isSaved(p){var k=p.c.join();return saved.some(function(s){return s.c.join()===k})}
 function toggleSave(p){
   var k=p.c.join(),had=isSaved(p);
@@ -285,12 +295,12 @@ function savePalette(){
   if(isSaved({c:colors})){toast('Already saved');return}
   var base=colors.slice().sort(function(a,b){return chroma(b)-chroma(a)})[0];
   saved.push({n:colorName(base)+' '+['Mix','Story','Mood','Blend','Dream','Echo'][Math.floor(rnd(0,6))],t:['mine'],c:colors.slice()});
-  store();if(filter==='saved')renderIdeas();
-  toast('Saved. Rename it under Saved');
+  store();bumpSaved();
+  toast('Saved. Open it from the heart at the top');
 }
 $('savePal').onclick=savePalette;
 function iconBtn(icon,label,fn){var b=document.createElement('button');b.type='button';b.className='ic';b.innerHTML=icon;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b}
-function usePalette(p){setColors(p.c);toast('Applied '+p.n)}
+function usePalette(p){setColors(p.c);toast('Applied '+p.n);if($('savedDlg').open)SW.closeDialog($('savedDlg'))}
 function card(p,i,manage){
   var el=document.createElement('article');el.className='pal';el.style.animationDelay=(i%20)*30+'ms';
   var strip=document.createElement('div');strip.className='strip';
@@ -309,16 +319,16 @@ function card(p,i,manage){
     var inp=document.createElement('input');inp.className='nm-in';inp.value=p.n;inp.setAttribute('aria-label','Palette name');
     inp.onchange=function(){p.n=inp.value.trim()||'Untitled';inp.value=p.n;store();toast('Renamed')};
     inp.onkeydown=function(e){if(e.key==='Enter')inp.blur()};
-    var move=function(d){var a=saved.indexOf(p),b=a+d;if(b<0||b>=saved.length)return;saved[a]=saved[b];saved[b]=p;store();renderIdeas()};
+    var move=function(d){var a=saved.indexOf(p),b=a+d;if(b<0||b>=saved.length)return;var next=saved.slice();next[a]=saved[b];next[b]=p;saved=next;store();renderSaved()};
     meta.append(inp,tags,iconBtn(I.left,'Move earlier',function(){move(-1)}),iconBtn(I.right,'Move later',function(){move(1)}),
-      iconBtn(I.trash,'Delete',function(){saved.splice(saved.indexOf(p),1);store();renderIdeas();toast('Deleted '+p.n)}),use,cp);
+      iconBtn(I.trash,'Delete',function(){saved=saved.filter(function(s){return s!==p});store();renderSaved();toast('Deleted '+p.n)}),use,cp);
   }else{
     var name=document.createElement('strong');name.textContent=p.n;name.title=p.n;
     var sv=iconBtn(I.heart,'Save '+p.n,null);sv.classList.add('save');sv.title='Save';sv.setAttribute('aria-pressed',isSaved(p));
-    sv.onclick=function(){var on=toggleSave(p);sv.setAttribute('aria-pressed',on);toast(on?'Saved':'Removed from saved')};
+    sv.onclick=function(){var on=toggleSave(p);sv.setAttribute('aria-pressed',on);if(on)bumpSaved();toast(on?'Saved':'Removed from saved')};
     meta.append(name,tags,sv,use,cp);
   }
-  el.append(strip,meta);
+  el._p=p;el.append(strip,meta);
   return el;
 }
 function renderMatches(){
@@ -378,7 +388,7 @@ var IDEAS=[
   ['Graphite','dark','0E0F11 23262B 3E434B 6C727C C5C9CF'],
   ['Marigold','warm vibrant','FFF5D1 FFD95A FFB000 E86A10 8C2F0A']
 ].map(function(p){return {n:p[0],t:p[1].split(' '),c:p[2].split(' ').map(function(x){return '#'+x})}});
-var TAGS=['all','saved','warm','cool','pastel','earthy','vibrant','dark'];
+var TAGS=['all','warm','cool','pastel','earthy','vibrant','dark'];
 var MOOD={ocean:'cool',sea:'cool',water:'cool',sky:'cool',ice:'cool',winter:'cool',rain:'cool',beach:'pastel',snow:'pastel',calm:'pastel',soft:'pastel',baby:'pastel',spring:'pastel',candy:'pastel',dreamy:'pastel',wedding:'pastel',cozy:'warm',sunset:'warm',fire:'warm',retro:'warm',autumn:'earthy',fall:'earthy',coffee:'earthy',forest:'earthy',nature:'earthy',natural:'earthy',boho:'earthy',desert:'earthy',summer:'vibrant',neon:'vibrant',bright:'vibrant',fun:'vibrant',party:'vibrant',tropical:'vibrant',night:'dark',moody:'dark',luxury:'dark',elegant:'dark',gothic:'dark',space:'dark',warm:'warm',cool:'cool',pastel:'pastel',earthy:'earthy',vibrant:'vibrant',dark:'dark'};
 var ADJ=['Quiet','Velvet','Sunlit','Misty','Wild','Golden','Hidden','Soft','Faded','Coastal','Midnight','Tender','Bold','Rustic','Hazy','Lucky','Silver','Slow'];
 var NOUN={warm:['Ember','Harvest','Clay','Apricot','Bonfire','Spice'],cool:['Tide','Glacier','Lagoon','Rain','Harbor','Frost'],pastel:['Petal','Meringue','Daydream','Blossom','Macaron','Cloud'],earthy:['Canyon','Moss','Timber','Clay','Meadow','Fern'],vibrant:['Carnival','Pop','Firework','Parade','Spark','Fiesta'],dark:['Eclipse','Velvet','Abyss','Ink','Nightfall','Smoke']};
@@ -463,7 +473,6 @@ function tagOk(p){return filter==='all'||p.t.indexOf(filter)>-1}
 function pool(){
   var q=query.trim().toLowerCase(),hx=/^#?([0-9a-f]{6}|[0-9a-f]{3})$/.exec(q),base,genFn=null;
   var pc=q&&!hx?parseColors(q):{terms:[],rest:[]};
-  if(filter==='saved'){canGen=false;return q?saved.filter(function(p){return p.n.toLowerCase().indexOf(q)>-1||p.c.join().toLowerCase().indexOf(q.replace('#',''))>-1||(pc.terms.length&&pc.terms.every(function(t){return p.c.some(t.test)}))}):saved}
   if(hx){
     var target=normHex(hx[1]);
     base=IDEAS.filter(function(p){return tagOk(p)&&p.c.some(function(c){return dist(c,target)<90})});
@@ -488,9 +497,9 @@ function pool(){
   return base.concat(ex);
 }
 function renderIdeas(){
-  var list=pool(),box=$('ideas'),manage=filter==='saved';box.textContent='';
-  list.slice(0,shown).forEach(function(p,i){box.appendChild(card(p,i,manage))});
-  if(!list.length)box.innerHTML='<p class="empty">'+(manage&&!query?'No saved palettes yet. Tap the heart on any palette, or press S to save the one at the top.':'No palettes match that. Try a color like blue or dark green, a mood like ocean or cozy, or a hex code like #E8553E.')+'</p>';
+  var list=pool(),box=$('ideas');box.textContent='';
+  list.slice(0,shown).forEach(function(p,i){box.appendChild(card(p,i))});
+  if(!list.length)box.innerHTML='<p class="empty">No palettes match that. Try a color like blue or dark green, a mood like ocean or cozy, or a hex code like #E8553E.</p>';
   $('more').hidden=!canGen&&shown>=list.length;
   if(typeof syncDots==='function'&&$('cdots').children.length)syncDots();
   setTimeout(autoMore,0);
@@ -504,7 +513,7 @@ TAGS.forEach(function(t){
 $('more').onclick=function(){
   var before=shown;shown+=20;
   var list=pool(),box=$('ideas');
-  list.slice(before,shown).forEach(function(p,i){box.appendChild(card(p,i,filter==='saved'))});
+  list.slice(before,shown).forEach(function(p,i){box.appendChild(card(p,i))});
   $('more').hidden=!canGen&&shown>=list.length;
 };
 /* keep loading as you scroll: when the end of the list comes within reach, add the next batch.
@@ -529,6 +538,18 @@ DOTS.forEach(function(k){
   $('cdots').appendChild(b);
 });
 function syncDots(){var w=query.toLowerCase().split(/\s+/);[].forEach.call($('cdots').children,function(b){b.setAttribute('aria-pressed',w.indexOf(b.getAttribute('data-k'))>-1)})}
+
+/* ---------- saved palettes: their own panel, opened from the heart in the header ---------- */
+function renderSaved(){
+  var box=$('savedGrid');box.textContent='';
+  saved.forEach(function(p,i){box.appendChild(card(p,i,true))});
+  if(!saved.length)box.innerHTML='<p class="empty">No saved palettes yet. Tap the heart on any palette, or press S to save the current one.</p>';
+  $('svCount').textContent=saved.length?saved.length+(saved.length===1?' palette':' palettes'):'';
+  /* hearts on the page follow changes made here */
+  [].forEach.call(document.querySelectorAll('main .save'),function(b){var c=b.closest('.pal');if(c&&c._p)b.setAttribute('aria-pressed',isSaved(c._p))});
+}
+SW.openSaved=function(trigger){renderSaved();SW.openDialog($('savedDlg'),trigger)};
+$('savedDlg').addEventListener('close',function(){renderSaved()});
 
 /* ---------- wiring ---------- */
 (function(){
@@ -570,6 +591,7 @@ document.addEventListener('keydown',function(e){
 });
 render();renderIdeas();
 if(SW.go==='keys')SW.openDialog($('keysDlg'));
+if(SW.go==='saved')SW.openSaved();
 if(SW.go==='export')openExport();
 })();
 </script>

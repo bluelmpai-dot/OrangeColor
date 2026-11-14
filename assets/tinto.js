@@ -86,6 +86,8 @@ var I={
   sparkle:ico('<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/>'),
   arrow:ico('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   shield:ico('<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+  sound:ico('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+  mute:ico('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>'),
   photo:ico('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>')
 };
 SW.ico=ico;SW.I=I;
@@ -265,6 +267,7 @@ SW.initChrome=function(){
     [].forEach.call(document.querySelectorAll('#footTheme button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode)});
   };
   if(theme){label();theme.onclick=function(){SW.setTheme(isDark()?'light':'dark',theme)}}
+  if(theme)mountHeaderTools(theme);
   var top=document.querySelector('.top');
   if(top){
     var cur=location.pathname.split('/').pop()||'index.html';
@@ -315,6 +318,83 @@ SW.initChrome=function(){
 };
 SW.go=new URLSearchParams(location.search).get('go');
 
+/* ---------- header tools: saved palettes and sound ---------- */
+function savedCount(){try{var v=JSON.parse(localStorage.getItem('tinto-saved'));return Array.isArray(v)?v.length:0}catch(e){return 0}}
+function mountHeaderTools(theme){
+  var sv=document.createElement('button');sv.className='theme saved-btn';sv.id='savedBtn';sv.type='button';sv.innerHTML=I.heart+'<span class="badge" aria-hidden="true"></span>';
+  /* the palettes page opens its saved panel in place; other pages go there */
+  sv.onclick=function(){if(SW.openSaved)SW.openSaved(sv);else location.href='index.html?go=saved'};
+  var snd=document.createElement('button');snd.className='theme';snd.id='soundBtn';snd.type='button';
+  snd.onclick=function(){SW.sound.set(!SW.sound.on());if(SW.sound.on())SW.sound.click()};
+  theme.parentNode.insertBefore(sv,theme);theme.parentNode.insertBefore(snd,theme);
+  SW.updateSaved();SW.sound.sync();
+}
+SW.updateSaved=function(){
+  var b=document.getElementById('savedBtn');if(!b)return;
+  var n=savedCount(),badge=b.querySelector('.badge');
+  badge.textContent=n>99?'99+':n;badge.hidden=!n;
+  b.setAttribute('aria-label',n?'Saved palettes ('+n+')':'Saved palettes');b.title='Saved palettes';
+};
+
+/* ---------- sound: a soft mechanical key, synthesized so there is nothing to download ----------
+   A press is a short filtered click plus a low "thock"; hover is a much quieter tick.
+   Browsers only allow audio after the first click or key press, so hover stays silent until then. */
+SW.sound=(function(){
+  var KEY='tinto-sound',ctx=null,noise=null,out=null,lastHover=0;
+  var HOVER_GAP_MS=45,VOLUME=0.5;
+  var on=true;try{on=localStorage.getItem(KEY)!=='off'}catch(e){}
+  function audio(){
+    if(ctx)return ctx;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    ctx=new AC();out=ctx.createGain();out.gain.value=VOLUME;out.connect(ctx.destination);
+    var len=Math.floor(ctx.sampleRate*0.05);noise=ctx.createBuffer(1,len,ctx.sampleRate);
+    var d=noise.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    return ctx;
+  }
+  function ready(){return on&&ctx&&ctx.state==='running'}
+  function burst(t,freq,q,gain,decay){
+    var src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();
+    src.buffer=noise;bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=q;
+    g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+    src.connect(bp);bp.connect(g);g.connect(out);src.start(t);src.stop(t+decay+0.01);
+  }
+  function thock(t,freq,gain,decay){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*0.55,t+decay);
+    g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.0001,t+decay);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+decay+0.01);
+  }
+  function vary(v){return v*(0.92+Math.random()*0.16)}
+  function click(){
+    if(!ready())return;var t=ctx.currentTime;
+    burst(t,vary(2600),1.2,0.22,0.03);
+    thock(t,vary(170),0.28,0.07);
+    burst(t+0.045,vary(3400),1.6,0.05,0.018);
+  }
+  function hover(){
+    if(!ready())return;var now=performance.now();if(now-lastHover<HOVER_GAP_MS)return;lastHover=now;
+    burst(ctx.currentTime,vary(4200),2,0.045,0.014);
+  }
+  function unlock(){var c=audio();if(c&&c.state==='suspended')c.resume()}
+  function sync(){
+    var b=document.getElementById('soundBtn');if(!b)return;
+    b.innerHTML=on?I.sound:I.mute;b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');b.title=on?'Sound on':'Sound off';
+  }
+  function set(v){on=!!v;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}if(on)unlock();sync()}
+  var TARGET='a[href],button:not(:disabled),select,summary,[role="button"]';
+  var hovered=null;
+  document.addEventListener('pointerdown',function(e){unlock();if(e.button===0&&e.target.closest&&e.target.closest(TARGET))click()},true);
+  document.addEventListener('keydown',function(e){unlock();if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest(TARGET))click()},true);
+  document.addEventListener('pointerover',function(e){
+    if(e.pointerType!=='mouse')return;
+    var el=e.target.closest&&e.target.closest(TARGET);
+    if(el&&el!==hovered)hover();
+    hovered=el;
+  },true);
+  return {click:click,hover:hover,set:set,sync:sync,on:function(){return on}};
+})();
+
 /* theme: light, dark or auto (follow the system). The change spreads out from whatever triggered it */
 SW.setTheme=function(mode,fromEl){
   function apply(){
@@ -346,7 +426,7 @@ SW.scrollToTop=function(target){
 
 /* ---------- footer, shared by every page ---------- */
 var FOOT=[
-  ['Palettes',[['Palette maker','index.html'],['Matches for your palette','index.html?go=matchTitle'],['Palette ideas','index.html?go=ideaTitle'],['Export your palette','index.html?go=export'],['Keyboard shortcuts','index.html?go=keys']]],
+  ['Palettes',[['Palette maker','index.html'],['Matches for your palette','index.html?go=matchTitle'],['Palette ideas','index.html?go=ideaTitle'],['Saved palettes','index.html?go=saved'],['Export your palette','index.html?go=export'],['Keyboard shortcuts','index.html?go=keys']]],
   ['Gradient',[['Gradient maker','gradient.html'],['Blending compared','gradient.html?go=cmpTitle'],['Download a wallpaper','gradient.html?go=dlBtn']]]
 ];
 function mountFooter(){

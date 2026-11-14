@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/welcome.html", "destination": "/", "permanent": true },
+    { "source": "/preview.html", "destination": "/", "permanent": true },
+    { "source": "/contrast.html", "destination": "/", "permanent": true }
+  ]
+}

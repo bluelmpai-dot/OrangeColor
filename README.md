@@ -2,7 +2,7 @@
 
 OrangeColor is a simple palette and gradient maker. Shuffle up a color palette, keep the colors you love, then turn it into a gradient.
 
-Live site: **https://orangecolor.netlify.app**
+Live site: **https://orange-color.vercel.app**
 
 Free, no sign-up, and nothing leaves your device.
 
@@ -58,7 +58,7 @@ Then open http://localhost:5173.
 
 ## Deploying
 
-The site is hosted on Netlify and deploys automatically from the `main` branch. There's no build command: the project folder is published as-is.
+The site is hosted on Vercel and deploys automatically from the `main` branch. There's no build command: the project folder is published as-is, and `vercel.json` redirects the old page addresses to the home page.
 
 ## Credits
 

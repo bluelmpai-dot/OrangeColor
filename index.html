@@ -394,7 +394,7 @@ var ADJ=['Quiet','Velvet','Sunlit','Misty','Wild','Golden','Hidden','Soft','Fade
 var NOUN={warm:['Ember','Harvest','Clay','Apricot','Bonfire','Spice'],cool:['Tide','Glacier','Lagoon','Rain','Harbor','Frost'],pastel:['Petal','Meringue','Daydream','Blossom','Macaron','Cloud'],earthy:['Canyon','Moss','Timber','Clay','Meadow','Fern'],vibrant:['Carnival','Pop','Firework','Parade','Spark','Fiesta'],dark:['Eclipse','Velvet','Abyss','Ink','Nightfall','Smoke']};
 var extra={},filter='all',shown=20,query='',canGen=true;
 function gen(tag){
-  if(tag==='all')tag=TAGS[2+Math.floor(Math.random()*6)];
+  if(tag==='all')tag=TAGS[1+Math.floor(Math.random()*(TAGS.length-1))];
   var R=rnd,h=R(0,360),s=R(45,75),L=[90,74,58,42,26],off=[[0,8,16,24,32],[0,0,0,0,0],[0,15,180,195,0],[0,120,240,120,0],[-30,-15,0,15,30]][Math.floor(Math.random()*5)];
   if(tag==='warm'){h=R(-20,55);off=off.map(function(o){return o%120})}
   if(tag==='cool'){h=R(170,260);off=off.map(function(o){return o%120})}

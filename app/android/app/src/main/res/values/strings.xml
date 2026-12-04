@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pigmo</string>
+    <string name="title_activity_main">Pigmo</string>
+    <string name="package_name">app.pigmo.palettes</string>
+    <string name="custom_url_scheme">app.pigmo.palettes</string>
+</resources>

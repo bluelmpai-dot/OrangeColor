@@ -68,7 +68,7 @@ main>.sec:first-of-type{margin-top:0}
 body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
-@media (max-width:420px){.dock .btn.primary .lbl{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
+@media (max-width:420px){.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
 #savedDlg .dlg-body{padding-top:8px}#savedDlg .grid{gap:28px 20px}
 .saved-head{display:flex;align-items:center;gap:10px}.saved-head small{color:var(--muted);font-size:14px}
 .base-dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
@@ -138,7 +138,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
   </section>
 </main>
   <div class="dock" role="toolbar" aria-label="Palette tools">
-  <button class="btn primary" id="shuffle" type="button" title="Shuffle (Space)"><i data-ico="shuffle"></i><span class="lbl">Shuffle</span></button>
+  <button class="btn primary" id="shuffle" type="button" title="Shuffle (Space)"><i data-ico="shuffle"></i><span class="txt">Shuffle</span></button>
   <div class="seg" id="count" role="group" aria-label="Number of colors" title="Number of colors"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button></div>
   <button class="btn sq" id="undo" type="button" aria-label="Undo" title="Undo (Z)"><i data-ico="undo"></i></button>
   <button class="btn sq" id="savePal" type="button" aria-label="Save palette" title="Save (S)"><i data-ico="heart"></i></button>
@@ -390,20 +390,43 @@ var IDEAS=[
 ].map(function(p){return {n:p[0],t:p[1].split(' '),c:p[2].split(' ').map(function(x){return '#'+x})}});
 var TAGS=['all','warm','cool','pastel','earthy','vibrant','dark'];
 var MOOD={ocean:'cool',sea:'cool',water:'cool',sky:'cool',ice:'cool',winter:'cool',rain:'cool',beach:'pastel',snow:'pastel',calm:'pastel',soft:'pastel',baby:'pastel',spring:'pastel',candy:'pastel',dreamy:'pastel',wedding:'pastel',cozy:'warm',sunset:'warm',fire:'warm',retro:'warm',autumn:'earthy',fall:'earthy',coffee:'earthy',forest:'earthy',nature:'earthy',natural:'earthy',boho:'earthy',desert:'earthy',summer:'vibrant',neon:'vibrant',bright:'vibrant',fun:'vibrant',party:'vibrant',tropical:'vibrant',night:'dark',moody:'dark',luxury:'dark',elegant:'dark',gothic:'dark',space:'dark',warm:'warm',cool:'cool',pastel:'pastel',earthy:'earthy',vibrant:'vibrant',dark:'dark'};
-var ADJ=['Quiet','Velvet','Sunlit','Misty','Wild','Golden','Hidden','Soft','Faded','Coastal','Midnight','Tender','Bold','Rustic','Hazy','Lucky','Silver','Slow'];
-var NOUN={warm:['Ember','Harvest','Clay','Apricot','Bonfire','Spice'],cool:['Tide','Glacier','Lagoon','Rain','Harbor','Frost'],pastel:['Petal','Meringue','Daydream','Blossom','Macaron','Cloud'],earthy:['Canyon','Moss','Timber','Clay','Meadow','Fern'],vibrant:['Carnival','Pop','Firework','Parade','Spark','Fiesta'],dark:['Eclipse','Velvet','Abyss','Ink','Nightfall','Smoke']};
+var ADJ=['Quiet','Velvet','Sunlit','Misty','Wild','Golden','Hidden','Soft','Faded','Coastal','Midnight','Tender','Bold','Rustic','Hazy','Lucky','Silver','Slow','Early','Distant','Secret','Lazy','Gentle','Lost','Northern','Southern','Paper','Little','Electric','Sleepy','Honest','Brave'];
+var NOUN={warm:['Ember','Harvest','Clay','Apricot','Bonfire','Spice','Cider','Saffron','Paprika','Hearth'],cool:['Tide','Glacier','Lagoon','Rain','Harbor','Frost','Fjord','Drizzle','Current','Mist'],pastel:['Petal','Meringue','Daydream','Blossom','Macaron','Cloud','Sorbet','Ribbon','Feather','Lullaby'],earthy:['Canyon','Moss','Timber','Clay','Meadow','Fern','Pebble','Orchard','Bark','Dune'],vibrant:['Carnival','Pop','Firework','Parade','Spark','Fiesta','Arcade','Neon','Confetti','Jukebox'],dark:['Eclipse','Velvet','Abyss','Ink','Nightfall','Smoke','Raven','Cellar','Obsidian','Storm']};
 var extra={},filter='all',shown=20,query='',canGen=true;
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+/* hue layouts across the five swatches (degrees from the base hue) */
+var HUES=[[0,8,16,24,32],[0,0,0,0,0],[0,15,180,195,0],[0,120,240,120,0],[-30,-15,0,15,30],[0,0,0,0,180],[0,30,60,180,210],[0,150,0,210,0],[0,-20,-40,160,180]];
 function gen(tag){
-  if(tag==='all')tag=TAGS[1+Math.floor(Math.random()*(TAGS.length-1))];
-  var R=rnd,h=R(0,360),s=R(45,75),L=[90,74,58,42,26],off=[[0,8,16,24,32],[0,0,0,0,0],[0,15,180,195,0],[0,120,240,120,0],[-30,-15,0,15,30]][Math.floor(Math.random()*5)];
-  if(tag==='warm'){h=R(-20,55);off=off.map(function(o){return o%120})}
-  if(tag==='cool'){h=R(170,260);off=off.map(function(o){return o%120})}
-  if(tag==='pastel'){s=R(45,75);L=[95,88,81,74,66]}
-  if(tag==='earthy'){h=R(20,95);s=R(18,38);off=[0,10,20,30,40]}
+  if(tag==='all')tag=pick(TAGS.slice(1));
+  var R=rnd,h=R(0,360),s=R(45,75),L=[90,74,58,42,26],flip=Math.random()<.5?1:-1;
+  var off=pick(HUES).map(function(o){return o*flip}),accent=Math.random()<.35;
+  if(tag==='warm'){h=R(-20,55);off=off.map(function(o){return o%120});accent=false}
+  if(tag==='cool'){h=R(170,260);off=off.map(function(o){return o%120});accent=false}
+  if(tag==='pastel'){L=[95,88,81,74,66]}
+  if(tag==='earthy'){h=R(20,95);s=R(18,38);off=[0,10,20,30,40].map(function(o){return o*flip})}
   if(tag==='vibrant'){s=R(80,96);L=[85,66,54,44,30]}
   if(tag==='dark'){L=[8,16,26,40,62];s=R(25,55)}
-  var n=ADJ[Math.floor(Math.random()*ADJ.length)]+' '+NOUN[tag][Math.floor(Math.random()*6)];
-  return {n:n,t:[tag],c:L.map(function(l,i){return mk(h+off[i],s,l)})};
+  /* light-to-dark or dark-to-light, with a little give in every swatch so no two ramps match */
+  if(Math.random()<.4)L=L.slice().reverse();
+  var c=L.map(function(l,i){return mk(h+off[i]+R(-6,6),s*R(.8,1.15),l+R(-5,5))});
+  /* sometimes one swatch becomes a contrasting pop */
+  if(accent){var k=1+Math.floor(R(0,3));c[k]=mk(h+R(150,210),Math.min(s+20,95),tag==='dark'?R(45,60):R(50,66))}
+  return {n:pick(ADJ)+' '+pick(NOUN[tag]),t:[tag],c:c};
+}
+/* reject a new palette that looks like (or is named like) one already in the list */
+var SAME_DIST=95,FRESH_TRIES=12;
+function looksLike(p,q){
+  if(p.c.length!==q.c.length)return false;
+  var d=0;for(var i=0;i<p.c.length;i++)d+=dist(p.c[i],q.c[i]);
+  return d/p.c.length<SAME_DIST;
+}
+function freshFrom(fn,list){
+  var p;
+  for(var k=0;k<FRESH_TRIES;k++){
+    p=fn();
+    if(!list.some(function(q){return q.n===p.n||looksLike(p,q)}))return p;
+  }
+  return p;
 }
 function genAround(target){
   var b=toHsl(target),p=palette(b[0],Math.min(Math.max(b[1],30),80),5,Math.floor(rnd(0,6)));
@@ -493,7 +516,7 @@ function pool(){
   }
   canGen=!!genFn;
   var ex=extra[filter+'|'+q]||(extra[filter+'|'+q]=[]);
-  if(genFn)while(base.length+ex.length<shown)ex.push(genFn());
+  if(genFn)while(base.length+ex.length<shown)ex.push(freshFrom(genFn,base.concat(ex)));
   return base.concat(ex);
 }
 function renderIdeas(){

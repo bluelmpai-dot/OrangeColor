@@ -69,7 +69,23 @@ body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
 @media (max-width:420px){.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
-#savedDlg .dlg-body{padding-top:8px}#savedDlg .grid{gap:28px 20px}
+#savedDlg{width:min(620px,calc(100% - 32px))}#savedDlg .dlg-body{padding:12px 16px 20px}
+/* saved palettes: a compact library list, not a card grid */
+.lib{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.lib-row{display:grid;grid-template-columns:168px minmax(0,1fr) auto;align-items:center;gap:16px;padding:8px;border-radius:var(--r-md);animation:rise var(--spring-smooth-dur) var(--spring-smooth) both;transition:background .15s}
+.lib-row:hover,.lib-row:focus-within{background:var(--surface)}
+.lib-strip{display:flex;height:44px;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.lib-strip span{flex:1;transition:flex .25s ease}
+.lib-strip:hover span:hover{flex:1.8}
+.lib-strip:active{transform:scale(.97)}
+.lib-strip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lib-txt{min-width:0;display:flex;flex-direction:column}
+.lib-txt .nm-in{font:500 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:-.012em;min-width:0;text-overflow:ellipsis}
+.lib-txt small{color:var(--muted);font-size:13px;padding-left:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-act{display:flex;gap:2px}.lib-act .ic{width:34px;height:34px}.lib-act .ic svg{width:17px;height:17px}
+.lib-act .del:hover{color:#d64545}
+@media (hover:hover){.lib-act .ic{opacity:.45;transition:opacity .15s}.lib-row:hover .lib-act .ic,.lib-row:focus-within .lib-act .ic{opacity:1}}
+@media (max-width:520px){.lib-row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.lib-strip{grid-column:1/-1;height:40px}}
 .saved-head{display:flex;align-items:center;gap:10px}.saved-head small{color:var(--muted);font-size:14px}
 .base-dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
 /* search spans the full row; color dots and filter chips sit underneath */
@@ -158,7 +174,7 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 
 <dialog id="savedDlg" class="wide" aria-labelledby="svTitle"><div class="dlg">
   <div class="dlg-head"><div class="saved-head"><h3 id="svTitle">Saved palettes</h3><small id="svCount"></small></div><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
-  <div class="dlg-body"><div class="grid" id="savedGrid"></div></div>
+  <div class="dlg-body"><ul class="lib" id="savedGrid"></ul></div>
 </div></dialog>
 
 <dialog id="keysDlg" aria-labelledby="kTitle"><div class="dlg">
@@ -301,7 +317,7 @@ function savePalette(){
 $('savePal').onclick=savePalette;
 function iconBtn(icon,label,fn){var b=document.createElement('button');b.type='button';b.className='ic';b.innerHTML=icon;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b}
 function usePalette(p){setColors(p.c);toast('Applied '+p.n);if($('savedDlg').open)SW.closeDialog($('savedDlg'))}
-function card(p,i,manage){
+function card(p,i){
   var el=document.createElement('article');el.className='pal';el.style.animationDelay=(i%20)*30+'ms';
   var strip=document.createElement('div');strip.className='strip';
   p.c.forEach(function(c){
@@ -315,21 +331,29 @@ function card(p,i,manage){
   var tags=document.createElement('small');tags.textContent=p.t?p.t.map(function(t){return t[0].toUpperCase()+t.slice(1)}).join(' · '):'Saved';
   var use=iconBtn(I.apply,'Use this palette',function(){usePalette(p)});
   var cp=iconBtn(I.copy,'Copy all codes',function(){copy(p.c.join(', '),'Copied '+p.c.length+' colors')});
-  if(manage){
-    var inp=document.createElement('input');inp.className='nm-in';inp.value=p.n;inp.setAttribute('aria-label','Palette name');
-    inp.onchange=function(){p.n=inp.value.trim()||'Untitled';inp.value=p.n;store();toast('Renamed')};
-    inp.onkeydown=function(e){if(e.key==='Enter')inp.blur()};
-    var move=function(d){var a=saved.indexOf(p),b=a+d;if(b<0||b>=saved.length)return;var next=saved.slice();next[a]=saved[b];next[b]=p;saved=next;store();renderSaved()};
-    meta.append(inp,tags,iconBtn(I.left,'Move earlier',function(){move(-1)}),iconBtn(I.right,'Move later',function(){move(1)}),
-      iconBtn(I.trash,'Delete',function(){saved=saved.filter(function(s){return s!==p});store();renderSaved();toast('Deleted '+p.n)}),use,cp);
-  }else{
-    var name=document.createElement('strong');name.textContent=p.n;name.title=p.n;
-    var sv=iconBtn(I.heart,'Save '+p.n,null);sv.classList.add('save');sv.title='Save';sv.setAttribute('aria-pressed',isSaved(p));
-    sv.onclick=function(){var on=toggleSave(p);sv.setAttribute('aria-pressed',on);if(on)bumpSaved();toast(on?'Saved':'Removed from saved')};
-    meta.append(name,tags,sv,use,cp);
-  }
+  var name=document.createElement('strong');name.textContent=p.n;name.title=p.n;
+  var sv=iconBtn(I.heart,'Save '+p.n,null);sv.classList.add('save');sv.title='Save';sv.setAttribute('aria-pressed',isSaved(p));
+  sv.onclick=function(){var on=toggleSave(p);sv.setAttribute('aria-pressed',on);if(on)bumpSaved();toast(on?'Saved':'Removed from saved')};
+  meta.append(name,tags,sv,use,cp);
   el._p=p;el.append(strip,meta);
   return el;
+}
+function savedRow(p,i){
+  var li=document.createElement('li');li.className='lib-row';li.style.animationDelay=Math.min(i,12)*25+'ms';
+  var strip=document.createElement('button');strip.type='button';strip.className='lib-strip';
+  strip.setAttribute('aria-label','Use '+p.n);strip.title='Use this palette';strip.onclick=function(){usePalette(p)};
+  p.c.forEach(function(c){var sw=document.createElement('span');sw.style.background=c;strip.appendChild(sw)});
+  var txt=document.createElement('div');txt.className='lib-txt';
+  var inp=document.createElement('input');inp.className='nm-in';inp.value=p.n;inp.setAttribute('aria-label','Palette name');
+  inp.onchange=function(){p.n=inp.value.trim()||'Untitled';inp.value=p.n;store();toast('Renamed')};
+  inp.onkeydown=function(e){if(e.key==='Enter')inp.blur()};
+  var tags=document.createElement('small');tags.textContent=(p.t?p.t.map(function(t){return t[0].toUpperCase()+t.slice(1)}).join(' · '):'Saved')+' · '+p.c.length+' colors';
+  txt.append(inp,tags);
+  var act=document.createElement('div');act.className='lib-act';
+  var del=iconBtn(I.trash,'Delete '+p.n,function(){saved=saved.filter(function(s){return s!==p});store();renderSaved();toast('Deleted '+p.n)});del.classList.add('del');
+  act.append(iconBtn(I.copy,'Copy all codes',function(){copy(p.c.join(', '),'Copied '+p.c.length+' colors')}),del);
+  li.append(strip,txt,act);
+  return li;
 }
 function renderMatches(){
   var base=colors.slice().sort(function(a,b){return chroma(b)-chroma(a)})[0];
@@ -565,8 +589,8 @@ function syncDots(){var w=query.toLowerCase().split(/\s+/);[].forEach.call($('cd
 /* ---------- saved palettes: their own panel, opened from the heart in the header ---------- */
 function renderSaved(){
   var box=$('savedGrid');box.textContent='';
-  saved.forEach(function(p,i){box.appendChild(card(p,i,true))});
-  if(!saved.length)box.innerHTML='<p class="empty">No saved palettes yet. Tap the heart on any palette, or press S to save the current one.</p>';
+  saved.forEach(function(p,i){box.appendChild(savedRow(p,i))});
+  if(!saved.length)box.innerHTML='<li class="empty">No saved palettes yet. Tap the heart on any palette, or press S to save the current one.</li>';
   $('svCount').textContent=saved.length?saved.length+(saved.length===1?' palette':' palettes'):'';
   /* hearts on the page follow changes made here */
   [].forEach.call(document.querySelectorAll('main .save'),function(b){var c=b.closest('.pal');if(c&&c._p)b.setAttribute('aria-pressed',isSaved(c._p))});

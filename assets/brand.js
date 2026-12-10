@@ -84,6 +84,7 @@ function applyPaste(){
 }
 document.getElementById('brandApply').onclick=applyPaste;
 paste.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();applyPaste()}});
+document.getElementById('brandSave').onclick=function(){SW.saveBrand()};
 document.getElementById('brandView').onclick=function(){SW.openView({n:'Your brand colors',t:['brand'],c:colors.slice()},null,0)};
 
 SW.onColors=paint;

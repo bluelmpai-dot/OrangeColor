@@ -90,6 +90,14 @@ body #savedDlg:modal{width:min(560px,92vw)}#savedDlg .dlg-body{padding:12px 16px
 .lib-txt small{color:var(--muted);font-size:13px;padding-left:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lib-act{display:flex;gap:2px}.lib-act .ic{width:34px;height:34px}.lib-act .ic svg{width:17px;height:17px}
 .lib-act .del:hover{color:#d64545}
+.lib-head{display:flex;align-items:baseline;gap:8px;padding:18px 8px 6px}.lib-head:first-child{padding-top:4px}
+.lib-head h4{margin:0;font:500 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.lib-head small{color:var(--muted);font-size:12px;opacity:.7}
+.lib-note{padding:6px 8px 10px;color:var(--muted);font-size:14px;line-height:1.5}
+.lib-add-wrap{padding:4px 0 6px}
+.lib-add{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:var(--r-md);background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.lib-add:hover{border-color:var(--ink);background:var(--surface)}
+.lib-mini{display:flex;width:56px;height:22px;border-radius:6px;overflow:hidden;flex:none}.lib-mini span{flex:1}
 @media (hover:hover){.lib-act .ic{opacity:.45;transition:opacity .15s}.lib-row:hover .lib-act .ic,.lib-row:focus-within .lib-act .ic{opacity:1}}
 @media (max-width:520px){.lib-row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.lib-strip{grid-column:1/-1;height:40px}}
 .saved-head{display:flex;align-items:center;gap:10px}.saved-head small{color:var(--muted);font-size:14px}
@@ -221,6 +229,7 @@ dialog.drawer .dlg-head{padding-top:20px}
       <input type="text" class="search brand-paste" id="brandPaste" placeholder="Paste codes, like #E8553E, #1D1D3B, #F5F0E8" aria-label="Paste color codes" autocomplete="off" spellcheck="false">
       <button class="btn" id="brandApply" type="button">Use these</button>
       <button class="btn" id="brandView" type="button">View full screen</button>
+      <button class="btn primary" id="brandSave" type="button">Save as brand</button>
     </div>
   </section>
   <section class="sec" aria-labelledby="matchTitle">
@@ -659,11 +668,39 @@ DOTS.forEach(function(k){
 function syncDots(){var w=query.toLowerCase().split(/\s+/);[].forEach.call($('cdots').children,function(b){b.setAttribute('aria-pressed',w.indexOf(b.getAttribute('data-k'))>-1)})}
 
 /* ---------- saved palettes: their own panel, opened from the heart in the header ---------- */
+function isBrand(p){return !!(p.t&&p.t.indexOf('brand')>-1)}
+/* save the working colors as a brand set; a palette already saved with the same colors becomes a brand set */
+function saveBrand(){
+  var k=colors.join(),hit=saved.filter(function(s){return s.c.join()===k})[0];
+  if(hit&&isBrand(hit)){toast('Already in brand colors');return}
+  var brands=saved.filter(isBrand).length;
+  saved=hit?saved.map(function(s){return s===hit?{n:s.n,t:['brand'],c:s.c}:s}):saved.concat([{n:'Brand '+(brands+1),t:['brand'],c:colors.slice()}]);
+  store();bumpSaved();renderSaved();
+  toast(hit?'Moved to brand colors':'Saved to brand colors');
+}
+SW.saveBrand=saveBrand;
+function libHead(text,count){
+  var li=document.createElement('li');li.className='lib-head';
+  var h=document.createElement('h4');h.textContent=text;li.appendChild(h);
+  if(count){var n=document.createElement('small');n.textContent=count;li.appendChild(n)}
+  return li;
+}
+function libNote(text){var li=document.createElement('li');li.className='lib-note';li.textContent=text;return li}
 function renderSaved(){
   var box=$('savedGrid');box.textContent='';
-  saved.forEach(function(p,i){box.appendChild(savedRow(p,i))});
-  if(!saved.length)box.innerHTML='<li class="empty">No saved palettes yet. Tap the heart on any palette, or press S to save the current one.</li>';
-  $('svCount').textContent=saved.length?saved.length+(saved.length===1?' palette':' palettes'):'';
+  var brands=saved.filter(isBrand),pals=saved.filter(function(p){return !isBrand(p)});
+  box.appendChild(libHead('Brand colors',brands.length));
+  brands.forEach(function(p,i){box.appendChild(savedRow(p,i))});
+  if(!brands.length)box.appendChild(libNote('Keep your brand colors here. Set them up in "Your brand colors" at the top of the page, then save them.'));
+  var add=document.createElement('li');add.className='lib-add-wrap';
+  var addBtn=document.createElement('button');addBtn.type='button';addBtn.className='lib-add';
+  var mini=document.createElement('span');mini.className='lib-mini';colors.forEach(function(c){var sw=document.createElement('span');sw.style.background=c;mini.appendChild(sw)});
+  addBtn.append(mini,document.createTextNode('Save current colors as brand'));
+  addBtn.onclick=saveBrand;add.appendChild(addBtn);box.appendChild(add);
+  box.appendChild(libHead('Palettes',pals.length));
+  pals.forEach(function(p,i){box.appendChild(savedRow(p,i))});
+  if(!pals.length)box.appendChild(libNote('No saved palettes yet. Tap the heart on any palette, or press S to save the current one.'));
+  $('svCount').textContent=saved.length?saved.length+' saved':'';
   /* hearts on the page follow changes made here */
   [].forEach.call(document.querySelectorAll('main .save'),function(b){var c=b.closest('.pal');if(c&&c._p)b.setAttribute('aria-pressed',isSaved(c._p))});
 }

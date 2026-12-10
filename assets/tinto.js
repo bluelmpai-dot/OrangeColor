@@ -264,7 +264,6 @@ SW.initChrome=function(){
   SW._themeLabel=function(){
     if(theme)label();
     var mode=root.getAttribute('data-theme')||'auto';
-    [].forEach.call(document.querySelectorAll('#footTheme button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===mode)});
   };
   if(theme){label();theme.onclick=function(){SW.setTheme(isDark()?'light':'dark',theme)}}
   if(theme)mountHeaderTools(theme);
@@ -425,23 +424,14 @@ SW.scrollToTop=function(target){
 };
 
 /* ---------- footer, shared by every page ---------- */
-var FOOT=[
-  ['Palettes',[['Palette maker','index.html'],['Matches for your palette','index.html?go=matchTitle'],['Palette ideas','index.html?go=ideaTitle'],['Saved palettes','index.html?go=saved'],['Export your palette','index.html?go=export'],['Keyboard shortcuts','index.html?go=keys']]],
-  ['Gradient',[['Gradient maker','gradient.html'],['Blending compared','gradient.html?go=cmpTitle'],['Download a wallpaper','gradient.html?go=dlBtn']]]
-];
 function mountFooter(){
   var main=document.querySelector('main');if(!main||document.querySelector('.foot'))return;
   var f=document.createElement('footer');f.className='foot';f.setAttribute('data-reveal','');
   var logo=document.querySelector('.top .logo');
-  f.innerHTML='<div class="foot-grid"><div class="foot-brand"><a class="logo" data-page="index.html" href="index.html" aria-label="OrangeColor home">'+(logo?logo.innerHTML:'OrangeColor')+'</a>'+
+  f.innerHTML='<div class="foot-brand"><a class="logo" data-page="index.html" href="index.html" aria-label="OrangeColor home">'+(logo?logo.innerHTML:'OrangeColor')+'</a>'+
     '<p>Color palettes and gradients, made simple.</p></div>'+
-    FOOT.map(function(col){return '<nav aria-label="'+col[0]+'"><h4>'+col[0]+'</h4><ul>'+col[1].map(function(l){return '<li><a data-page="'+l[1]+'" href="'+l[1]+'">'+l[0]+'</a></li>'}).join('')+'</ul></nav>'}).join('')+'</div>'+
-    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' OrangeColor. Make something colorful.<span class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></span></p>'+
-    '<div class="foot-tools"><div class="seg" id="footTheme" role="group" aria-label="Appearance"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>'+
-    '<button class="btn" type="button" id="toTop">'+I.apply+'Back to top</button></div></div>';
+    '<div class="foot-bottom"><p>© '+new Date().getFullYear()+' OrangeColor</p><p class="credit">Designed &amp; developed by <strong>Lwin Min Paing</strong></p></div>';
   main.appendChild(f);
-  [].forEach.call(f.querySelectorAll('#footTheme button'),function(b){b.onclick=function(){SW.setTheme(b.getAttribute('data-v'),b)}});
-  f.querySelector('#toTop').onclick=function(){SW.scrollToTop()};
 }
 
 /* sections ease up into place the first time they scroll into view */

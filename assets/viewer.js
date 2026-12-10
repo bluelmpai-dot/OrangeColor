@@ -6,6 +6,9 @@
 var COPIED_MS=1100,STAGGER_MS=35,OPEN_MS=520,CLOSE_MS=200;
 var EASE='cubic-bezier(.32,.72,0,1)';
 var I=SW.I,dlg,cols,title,tags,saveBtn,prevBtn,nextBtn,current=null,origin=null;
+/* the view takes a history entry so the browser/phone back gesture closes it instead of leaving the page */
+var pushed=false,afterClose=null;
+var BACK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -14,20 +17,23 @@ function iconBtn(icon,label,fn,cls){var b=el('button','ic'+(cls?' '+cls:''));b.t
 function build(){
   dlg=el('dialog','full');dlg.id='viewDlg';dlg.setAttribute('aria-labelledby','vwTitle');
   var bar=el('div','vw-bar');
+  var back=el('button','btn vw-back');back.type='button';back.innerHTML=BACK_ICON;back.append(el('span','vw-long','Back'));back.setAttribute('aria-label','Back');back.title='Back (Esc)';back.onclick=function(){close()};
   var head=el('div','vw-title');title=el('strong');title.id='vwTitle';tags=el('small');head.append(title,tags);
   var act=el('div','vw-act');
   prevBtn=iconBtn(I.left,'Previous palette (←)',function(){step(-1)});
   nextBtn=iconBtn(I.right,'Next palette (→)',function(){step(1)});
   saveBtn=iconBtn(I.heart,'Save palette (S)',toggleSave,'save');
   var copyAll=el('button','btn vw-copy','Copy all');copyAll.type='button';copyAll.onclick=function(){SW.copy(current.c.join(', '),'Copied '+current.c.length+' colors')};
-  var use=el('button','btn primary','Use');use.append(el('span','vw-long',' palette'));use.type='button';use.setAttribute('aria-label','Use palette');use.onclick=function(){var p=current;close();SW.pal.use(p)};
-  act.append(prevBtn,nextBtn,saveBtn,copyAll,use,iconBtn(I.close,'Close (Esc)',close));
-  bar.append(head,act);
+  var use=el('button','btn primary','Use');use.append(el('span','vw-long',' palette'));use.type='button';use.setAttribute('aria-label','Use palette');use.onclick=function(){var p=current;close(function(){SW.pal.use(p)})};
+  act.append(prevBtn,nextBtn,saveBtn,copyAll,use);
+  var left=el('div','vw-left');left.append(back,head);
+  bar.append(left,act);
   cols=el('div','vw-cols');
   dlg.append(bar,cols);
   dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
   dlg.addEventListener('keydown',onKey);
   document.body.appendChild(dlg);
+  window.addEventListener('popstate',function(){if(pushed){pushed=false;finishClose()}});
 }
 
 function column(c,i){
@@ -83,6 +89,7 @@ function open(p,fromCard,focusIndex){
   fill(p);
   dlg.showModal();
   document.documentElement.classList.add('viewing');
+  if(!pushed){try{history.pushState({orangeView:true},'',location.href);pushed=true}catch(e){}}
   var target=cols.children[focusIndex]||cols.children[0];
   if(target)target.focus({preventScroll:true});
   if(reduce.matches){dlg.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});return}
@@ -91,7 +98,14 @@ function open(p,fromCard,focusIndex){
     b.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:OPEN_MS,delay:i*STAGGER_MS,easing:EASE,fill:'backwards'});
   });
 }
-function close(){
+/* close via Back/Esc: pop our history entry first; popstate then runs the animation */
+function close(then){
+  if(!dlg||!dlg.open||dlg._closing)return;
+  afterClose=typeof then==='function'?then:null;
+  if(pushed){history.back();return}
+  finishClose();
+}
+function finishClose(){
   if(!dlg||!dlg.open||dlg._closing)return;
   dlg._closing=true;
   var a=dlg.animate([{opacity:1},{opacity:0}],{duration:reduce.matches?120:CLOSE_MS,easing:'ease-in',fill:'forwards'});
@@ -99,6 +113,7 @@ function close(){
     dlg._closing=false;dlg.close();a.cancel();
     document.documentElement.classList.remove('viewing');
     if(origin&&origin.isConnected){var s=origin.querySelector('.strip button');if(s)s.focus({preventScroll:true})}
+    var then=afterClose;afterClose=null;if(then)then();
   };
 }
 

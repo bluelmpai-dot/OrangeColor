@@ -455,30 +455,23 @@ function initReveal(){
 }
 
 /* ---------- dialogs: anchored to their trigger, sheets with drag-to-dismiss on phones ---------- */
-var lastTrigger=null;
-document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button,a');if(b)lastTrigger=b},true);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')lastTrigger=document.activeElement},true);
-function isSheet(){return window.matchMedia('(max-width: 640px)').matches}
+function isSheet(d){return !isDrawer(d)&&window.matchMedia('(max-width: 640px)').matches}
+/* dialogs slide in from the right edge; on phones they rise as bottom sheets, except .drawer ones */
+function isDrawer(d){return !!(d&&d.classList.contains('drawer'))||!window.matchMedia('(max-width: 640px)').matches}
 function pushBack(on){
   var m=document.querySelector('main');if(!m)return;
   if(on)m.style.transformOrigin='50% '+(window.scrollY+innerHeight/2)+'px';
   document.body.classList.toggle('dimmed',on);
 }
 SW.openDialog=function(d,trigger){
-  trigger=trigger||lastTrigger;
   if(d._anim)d._anim.cancel();
   if(!d.open)d.showModal();
   d.style.transform='';
   pushBack(true);
   if(reduceMotion.matches){d._anim=d.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
   var sp=SW.springs.smooth,frames;
-  if(isSheet())frames=[{transform:'translateY(100%)'},{transform:'translateY(0)'}];
-  else{
-    var r=d.getBoundingClientRect(),o='50% 50%';
-    if(trigger&&trigger.getBoundingClientRect){var t=trigger.getBoundingClientRect();o=(t.left+t.width/2-r.left)+'px '+(t.top+t.height/2-r.top)+'px'}
-    d.style.transformOrigin=o;
-    frames=[{opacity:0,transform:'scale(.6)',filter:'blur(12px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}];
-  }
+  if(isDrawer(d))frames=[{transform:'translateX(100%)'},{transform:'translateX(0)'}];
+  else if(isSheet(d))frames=[{transform:'translateY(100%)'},{transform:'translateY(0)'}];
   d._anim=d.animate(frames,{duration:sp.ms,easing:sp.easing});
   try{d.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out',pseudoElement:'::backdrop'})}catch(e){}
 };
@@ -489,19 +482,20 @@ SW.closeDialog=function(d,fromY,velocity){
   if(d._anim)d._anim.cancel();
   try{d.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in',pseudoElement:'::backdrop',fill:'forwards'})}catch(e){}
   if(reduceMotion.matches){d._anim=d.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});d._anim.onfinish=done;return}
-  if(isSheet()){
+  if(isDrawer(d)){
+    d._anim=d.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+    d._anim.onfinish=done;return;
+  }
+  if(isSheet(d)){
     /* continue at the finger's speed so there is no seam between the drag and the animation */
     var h=d.getBoundingClientRect().height;
     SW.animate(fromY||0,h+20,velocity||0,{damping:1,response:.3},function(y){d.style.transform='translateY('+y+'px)'},done);
     return;
   }
-  /* leave the way it came: shrink back into the button that opened it */
-  var sp=SW.springs.snappy;
-  d._anim=d.animate([{opacity:1,transform:'scale(1)',filter:'blur(0)'},{opacity:0,transform:'scale(.6)',filter:'blur(12px)'}],{duration:sp.ms*.8,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-  d._anim.onfinish=done;
 };
 function initDialogs(){
   [].forEach.call(document.querySelectorAll('dialog'),function(d){
+    if(d.classList.contains('drawer')){d.addEventListener('cancel',function(e){e.preventDefault();SW.closeDialog(d)});d.addEventListener('click',function(e){if(e.target===d)SW.closeDialog(d)});[].forEach.call(d.querySelectorAll('[data-close]'),function(b){b.onclick=function(){SW.closeDialog(d)}});return}
     d.classList.add('sheet');
     var box=d.firstElementChild;if(!box)return;
     var grab=document.createElement('div');grab.className='grabber';grab.setAttribute('aria-hidden','true');box.insertBefore(grab,box.firstChild);
@@ -511,7 +505,7 @@ function initDialogs(){
     /* drag the sheet down: tracks 1:1, resists upward, and uses flick velocity to decide */
     var startY=0,base=0,y=0,hist=[],dragging=false,armed=false,spring=null;
     function onDown(e){
-      if(!isSheet()||!e.target.closest('.grabber,.dlg-head')||e.target.closest('button,input,select,a'))return;
+      if(!isSheet(d)||!e.target.closest('.grabber,.dlg-head')||e.target.closest('button,input,select,a'))return;
       if(spring){base=spring.stop();spring=null}else base=0;
       armed=true;dragging=false;startY=e.clientY;hist=[{y:e.clientY,t:e.timeStamp}];
       try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){}

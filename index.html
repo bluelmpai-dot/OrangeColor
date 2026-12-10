@@ -75,7 +75,7 @@ body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
 @media (max-width:420px){.dock .cur{flex:1;width:auto}.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
-#savedDlg{width:min(620px,calc(100% - 32px))}#savedDlg .dlg-body{padding:12px 16px 20px}
+@media (min-width:641px){body #savedDlg:modal{width:min(560px,92vw)}}#savedDlg .dlg-body{padding:12px 16px 20px}
 /* saved palettes: a compact library list, not a card grid */
 .lib{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
 .lib-row{display:grid;grid-template-columns:168px minmax(0,1fr) auto;align-items:center;gap:16px;padding:8px;border-radius:var(--r-md);animation:rise var(--spring-smooth-dur) var(--spring-smooth) both;transition:background .15s}
@@ -143,6 +143,31 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .keys-list{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;margin:0}
 .keys-list dt{text-align:right;white-space:nowrap}.keys-list dd{margin:0;color:var(--muted)}
 .keys-list kbd{font-size:12px;padding:3px 8px;opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+/* account: email-link sign-in panel and the header person button */
+.account-btn{position:relative}
+.account-btn .dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#3FB66B;box-shadow:0 0 0 2px var(--bg);transform:scale(0);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.account-btn.on .dot{transform:scale(1)}
+/* account opens as a drawer from the right edge */
+/* every dialog is a drawer from the right on wider screens (phones get bottom sheets); account is a drawer everywhere */
+dialog.drawer,body dialog:modal{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,88vw);border-radius:var(--r-lg) 0 0 var(--r-lg);border-right:0;padding-right:env(safe-area-inset-right,0px)}
+dialog.drawer .dlg-head{padding-top:20px}
+@media (max-width:640px){body dialog.sheet:modal{margin:auto 0 0;height:fit-content;max-height:92dvh;width:100%;border-radius:var(--r-lg) var(--r-lg) 0 0;border-right:1px solid var(--line)}}
+#acBody{display:flex;flex-direction:column;gap:14px;padding-top:10px}
+#acBody p{margin:0}
+.ac-lede{color:var(--muted);font-size:15px;line-height:1.5}.ac-lede strong{color:var(--ink);font-weight:500;word-break:break-all}
+.ac-big{font:500 18px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.ac-form{display:flex;gap:8px;flex-wrap:wrap}
+.ac-input{flex:1 1 200px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-md);padding:10px 14px;font:400 15px Inter,system-ui,sans-serif}
+.ac-input:focus{outline:none;border-color:var(--ink)}
+.ac-go{flex:0 0 auto}
+.ac-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.ac-err{color:#E0524F;font-size:14px}.ac-err[hidden]{display:none}
+.ac-sync{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.ac-sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.ac-synced{color:#3FB66B}.ac-error{color:#E0524F}.ac-saving::before{animation:acPulse 1s ease-in-out infinite}.ac-idle{display:none}
+@keyframes acPulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ac-saving::before{animation:none}}
 </style>
 </head>
 <body data-nav="full">
@@ -179,6 +204,11 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 <dialog id="savedDlg" class="wide" aria-labelledby="svTitle"><div class="dlg">
   <div class="dlg-head"><div class="saved-head"><h3 id="svTitle">Saved palettes</h3><small id="svCount"></small></div><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
   <div class="dlg-body"><ul class="lib" id="savedGrid"></ul></div>
+</div></dialog>
+
+<dialog id="accountDlg" class="drawer" aria-labelledby="acTitle"><div class="dlg">
+  <div class="dlg-head"><h3 id="acTitle">Account</h3><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
+  <div class="dlg-body" id="acBody"></div>
 </div></dialog>
 
 <dialog id="keysDlg" aria-labelledby="kTitle"><div class="dlg">
@@ -296,7 +326,10 @@ window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join
 var saved=[];
 try{saved=JSON.parse(localStorage.getItem('tinto-saved'))||[]}catch(e){}
 if(!Array.isArray(saved))saved=[];
-function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn()}
+function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn();if(SW.onSavedChange)SW.onSavedChange(saved.slice())}
+/* account sync (assets/account.js) reads the list and swaps in the merged one after sign-in */
+SW.getSaved=function(){return saved.slice()};
+SW.replaceSaved=function(list){saved=list.slice();try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn();renderSaved()};
 function syncSaveBtn(){var b=$('savePal'),on=isSaved({c:colors});b.setAttribute('aria-pressed',on);b.title=on?'Saved. Click to remove (S)':'Save (S)';b.setAttribute('aria-label',on?'Remove from saved':'Save palette')}
 function bumpSaved(){var b=$('savedBtn');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 function isSaved(p){var k=p.c.join();return saved.some(function(s){return s.c.join()===k})}
@@ -639,5 +672,6 @@ if(SW.go==='saved')SW.openSaved();
 if(SW.go==='export')openExport();
 })();
 </script>
+<script src="assets/account.js" defer></script>
 </body>
 </html>

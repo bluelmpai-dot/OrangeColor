@@ -62,13 +62,19 @@ body.dimmed .to-top{opacity:0;pointer-events:none}
 .dock .btn:not(.primary):hover,.dock .sel select:hover{border-color:transparent;background:rgba(255,255,255,.18)}
 .dock .btn.primary{background:#fff;color:#161616;border-color:#fff}
 .dock{gap:4px;padding:4px}.dock .btn.sq{padding:9px;width:38px;justify-content:center}.dock .seg button{min-width:30px}
-.dock .seg-l,.dock .seg button{color:rgba(255,255,255,.6)}.dock .seg button:hover{color:#fff}.dock .seg button[aria-pressed="true"]{background:var(--dock-on);color:#fff}
+/* the dock shows the palette its buttons act on */
+.dock .cur{display:flex;width:88px;height:38px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.dock .cur span{flex:1;transition:background .35s ease}
+.dock .cur:hover{transform:translateY(-1px)}.dock .cur:active{transform:scale(.95)}
+.dock .cur:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dock .btn.save[aria-pressed="true"]{color:#F0506E}.dock .btn.save[aria-pressed="true"] svg{fill:currentColor}
+.dock .btn:disabled{opacity:.35;background:var(--dock-item)}
 main{padding-bottom:110px}
 main>.sec:first-of-type{margin-top:0}
 body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
-@media (max-width:420px){.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
+@media (max-width:420px){.dock .cur{flex:1;width:auto}.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
 #savedDlg{width:min(620px,calc(100% - 32px))}#savedDlg .dlg-body{padding:12px 16px 20px}
 /* saved palettes: a compact library list, not a card grid */
 .lib{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
@@ -154,13 +160,11 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
   </section>
 </main>
   <div class="dock" role="toolbar" aria-label="Palette tools">
+  <button class="cur" id="cur" type="button" aria-label="Copy current palette" title="Your palette. Click to copy (C)"></button>
   <button class="btn primary" id="shuffle" type="button" title="Shuffle (Space)"><i data-ico="shuffle"></i><span class="txt">Shuffle</span></button>
-  <div class="seg" id="count" role="group" aria-label="Number of colors" title="Number of colors"><button type="button" data-n="3">3</button><button type="button" data-n="5">5</button><button type="button" data-n="8">8</button></div>
   <button class="btn sq" id="undo" type="button" aria-label="Undo" title="Undo (Z)"><i data-ico="undo"></i></button>
-  <button class="btn sq" id="savePal" type="button" aria-label="Save palette" title="Save (S)"><i data-ico="heart"></i></button>
-  <button class="btn sq" id="share" type="button" aria-label="Copy share link" title="Copy share link (L)"><i data-ico="link"></i></button>
+  <button class="btn sq save" id="savePal" type="button" aria-label="Save palette" aria-pressed="false" title="Save (S)"><i data-ico="heart"></i></button>
   <button class="btn sq" id="exportBtn" type="button" aria-label="Export" title="Export (E)"><i data-ico="download"></i></button>
-  <button class="btn sq" id="keys" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-ico="keys"></i></button>
 </div>
 
 <dialog id="exportDlg" aria-labelledby="exTitle"><div class="dlg">
@@ -223,17 +227,11 @@ function toggleLock(i){
   locks[i]=!locks[i];
   toast(locks[i]?'Color '+(i+1)+' locked':'Color '+(i+1)+' unlocked');
 }
-function setCount(n){
-  if(n===colors.length)return;
-  var next;
-  if(n<colors.length)next=colors.slice(0,n);
-  else{var b=toHsl(colors[0]);next=palette(b[0],Math.min(Math.max(b[1],35),80),n,0).map(function(c,i){return i<colors.length?colors[i]:c})}
-  pushHist();colors=next;fitLocks();render();
-}
 
 /* ---------- main render ---------- */
 function render(){
-  [].forEach.call($('count').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-n')===colors.length)});
+  var cur=$('cur');cur.textContent='';colors.forEach(function(c){var sw=document.createElement('span');sw.style.background=c;cur.appendChild(sw)});
+  syncSaveBtn();
   $('undo').disabled=!hist.length;
   SW.setPalette(colors);
   renderMatches();
@@ -292,14 +290,14 @@ function share(){
   if(navigator.share&&window.matchMedia('(pointer: coarse)').matches)navigator.share({title:'OrangeColor palette',url:url}).catch(function(){});
   else copy(url,'Share link copied');
 }
-$('share').onclick=share;
 window.addEventListener('hashchange',function(){var h=SW.readHash();if(h&&h.join()!==colors.join()){hist.push(colors.slice());colors=h;fitLocks();render();toast('Shared palette loaded')}});
 
 /* ---------- palette cards ---------- */
 var saved=[];
 try{saved=JSON.parse(localStorage.getItem('tinto-saved'))||[]}catch(e){}
 if(!Array.isArray(saved))saved=[];
-function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved()}
+function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn()}
+function syncSaveBtn(){var b=$('savePal'),on=isSaved({c:colors});b.setAttribute('aria-pressed',on);b.title=on?'Saved. Click to remove (S)':'Save (S)';b.setAttribute('aria-label',on?'Remove from saved':'Save palette')}
 function bumpSaved(){var b=$('savedBtn');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 function isSaved(p){var k=p.c.join();return saved.some(function(s){return s.c.join()===k})}
 function toggleSave(p){
@@ -308,7 +306,7 @@ function toggleSave(p){
   store();return !had;
 }
 function savePalette(){
-  if(isSaved({c:colors})){toast('Already saved');return}
+  if(isSaved({c:colors})){var k=colors.join();saved=saved.filter(function(x){return x.c.join()!==k});store();toast('Removed from saved');return}
   var base=colors.slice().sort(function(a,b){return chroma(b)-chroma(a)})[0];
   saved.push({n:colorName(base)+' '+['Mix','Story','Mood','Blend','Dream','Echo'][Math.floor(rnd(0,6))],t:['mine'],c:colors.slice()});
   store();bumpSaved();
@@ -616,8 +614,7 @@ $('savedDlg').addEventListener('close',function(){renderSaved()});
 $('random').onclick=shuffle;
 $('shuffle').onclick=shuffle;
 $('undo').onclick=undo;
-$('keys').onclick=function(){SW.openDialog($('keysDlg'))};
-[].forEach.call($('count').querySelectorAll('button'),function(b){b.onclick=function(){setCount(+b.getAttribute('data-n'))}});
+$('cur').onclick=function(){copy(colors.join(', '),'Copied '+colors.length+' colors')};
 document.addEventListener('keydown',function(e){
   var t=e.target;
   if(t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;

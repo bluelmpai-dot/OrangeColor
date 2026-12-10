@@ -143,6 +143,47 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
 .keys-list{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;margin:0}
 .keys-list dt{text-align:right;white-space:nowrap}.keys-list dd{margin:0;color:var(--muted)}
 .keys-list kbd{font-size:12px;padding:3px 8px;opacity:1;border-color:var(--line);background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
+/* full-screen palette view (assets/viewer.js) */
+body dialog.full:modal{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);box-shadow:none;overflow:hidden}
+dialog.full[open]{display:flex;flex-direction:column}
+dialog.full::backdrop{background:var(--bg)}
+html.viewing{overflow:hidden}
+.vw-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 24px;flex:none}
+.vw-title{min-width:0;display:flex;flex-direction:column}
+.vw-title strong{font:500 18px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw-title small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw-act{display:flex;align-items:center;gap:6px;flex:none}
+.vw-act .ic{width:38px;height:38px}.vw-act .ic:disabled{opacity:.3;cursor:default}
+.vw-cols{flex:1;display:flex;min-height:0}
+.vw-col{flex:1 1 0;min-width:0;border:0;border-radius:0;margin:0;padding:clamp(16px,2.4vw,32px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif;transition:flex-grow .45s cubic-bezier(.32,.72,0,1)}
+.vw-col:hover{flex-grow:1.35}
+.vw-col:focus-visible{outline:2px solid currentColor;outline-offset:-10px}
+.vw-num{font-size:13px;opacity:.55;margin-bottom:auto}
+.vw-hex{font:600 clamp(20px,2.4vw,34px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.vw-meta{display:flex;flex-direction:column;gap:3px;font-size:14px;opacity:.75}
+.vw-col:active .vw-hex{transform:scale(.96);transition:transform 80ms ease-out}
+@media (max-width:640px){
+  .vw-bar{padding:10px 8px 10px 16px;gap:8px}.vw-act{gap:2px}.vw-copy,.vw-long{display:none}.vw-act .btn{padding:8px 12px}
+  .vw-cols{flex-direction:column}
+  .vw-col{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
+  .vw-col:hover{flex-grow:1}.vw-num{margin:0}.vw-meta{margin-left:auto;text-align:right;font-size:13px}
+}
+/* brand colors: editable chips for the working palette (assets/brand.js) */
+.brand-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.bc{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 6px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);transition:border-color .15s}
+.bc:focus-within{border-color:var(--ink)}
+.bc-sw{position:relative;width:44px;height:44px;border-radius:10px;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);overflow:hidden;transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
+.bc-sw:hover{transform:scale(1.05)}.bc-sw:active{transform:scale(.95)}
+.bc-sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.bc-sw:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.bc-hex{width:7ch;border:0;background:none;color:var(--ink);font:500 15px ui-monospace,Menlo,monospace;text-transform:uppercase;padding:4px 0}
+.bc-hex:focus{outline:none}.bc-hex.bad{color:#E0524F}
+.bc-x{width:30px;height:30px;opacity:.5}.bc-x:hover{opacity:1}.bc-x:disabled{opacity:.2;cursor:default}.bc-x svg{width:15px;height:15px}
+.bc-add{width:58px;min-height:58px;border:1px dashed var(--line);border-radius:var(--r-md);background:none;color:var(--muted);font-size:22px;cursor:pointer;display:grid;place-items:center;transition:border-color .15s,color .15s}
+.bc-add:hover{border-color:var(--ink);color:var(--ink)}.bc-add:disabled{opacity:.35;cursor:default}.bc-add svg{width:20px;height:20px}
+.brand-tools{display:flex;flex-wrap:wrap;gap:8px}
+.brand-paste{flex:1 1 280px;width:auto;background-image:none;padding-left:16px}
+@media (max-width:640px){.brand-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bc{gap:6px;padding:5px}.bc-sw{width:36px;height:36px}.bc-hex{flex:1;min-width:0;width:auto;font-size:14px}.bc-x{width:26px;height:26px}.bc-add{width:auto;min-height:48px}.brand-tools .btn{flex:1;justify-content:center}}
 /* account: email-link sign-in panel and the header person button */
 .account-btn{position:relative}
 .account-btn .dot{position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#3FB66B;box-shadow:0 0 0 2px var(--bg);transform:scale(0);transition:transform var(--spring-snappy-dur) var(--spring-snappy)}
@@ -173,12 +214,21 @@ dialog.drawer .dlg-head{padding-top:20px}
 <body data-nav="full">
 <main id="main">
   <header class="top"><a class="logo" href="index.html" data-page="index.html" aria-label="OrangeColor home"><svg class="tc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF7A2F"/></svg><span>OrangeColor</span></a><button class="theme" id="random" type="button" aria-label="Surprise me: shuffle the palette" title="Surprise me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button><button class="theme" id="theme" type="button"></button></header>
+  <section class="sec brand" aria-labelledby="brandTitle">
+    <div class="sec-head"><div><h2 id="brandTitle">Your brand colors</h2><p>Type, pick or paste your own colors. Everything below is built from them.</p></div></div>
+    <div class="brand-row" id="brandRow"></div>
+    <div class="brand-tools">
+      <input type="text" class="search brand-paste" id="brandPaste" placeholder="Paste codes, like #E8553E, #1D1D3B, #F5F0E8" aria-label="Paste color codes" autocomplete="off" spellcheck="false">
+      <button class="btn" id="brandApply" type="button">Use these</button>
+      <button class="btn" id="brandView" type="button">View full screen</button>
+    </div>
+  </section>
   <section class="sec" aria-labelledby="matchTitle">
     <div class="sec-head"><div><h2 id="matchTitle">Matches for your palette</h2><p id="matchSub">Color harmonies built from your palette.</p></div></div>
     <div class="grid" id="matches"></div>
   </section>
   <section class="sec" aria-labelledby="ideaTitle">
-    <div class="sec-head"><div><h2 id="ideaTitle">Palette ideas</h2><p>Hover to see codes. Click a color to copy it.</p></div></div>
+    <div class="sec-head"><div><h2 id="ideaTitle">Palette ideas</h2><p>Hover to see codes. Click a palette to see it full screen.</p></div></div>
     <div class="ideas-tools"><div class="find"><input type="search" class="search" id="q" placeholder="Search &quot;blue&quot;, &quot;dark green&quot;, &quot;ocean&quot; or #E8553E" aria-label="Search palettes by color, mood, name or hex code"><div class="cdots" id="cdots" role="group" aria-label="Search by color"></div></div><div class="chips" id="chips" role="group" aria-label="Filter palettes"></div></div>
     <div class="grid" id="ideas"></div>
     <div class="more-wrap"><button class="btn" id="more" type="button">Show more palettes</button></div>
@@ -243,6 +293,10 @@ var hist=[];
 function fitLocks(){locks=colors.map(function(_,i){return !!locks[i]})}
 function pushHist(){var k=colors.join();if(!hist.length||hist[hist.length-1].join()!==k)hist.push(colors.slice());if(hist.length>40)hist.shift()}
 function setColors(c){pushHist();colors=c.slice();locks=colors.map(function(){return false});render()}
+/* brand colors editor (assets/brand.js): edits without one undo step per keystroke */
+SW.getColors=function(){return colors.slice()};
+SW.recordHistory=function(){pushHist()};
+SW.editColors=function(c,record){if(record)pushHist();colors=c.slice();fitLocks();render()};
 function undo(){if(!hist.length){toast('Nothing to undo');return}colors=hist.pop();fitLocks();render();toast('Undone')}
 function shuffle(){
   if(locks.every(Boolean)){toast('All colors are locked');return}
@@ -262,6 +316,7 @@ function toggleLock(i){
 function render(){
   var cur=$('cur');cur.textContent='';colors.forEach(function(c){var sw=document.createElement('span');sw.style.background=c;cur.appendChild(sw)});
   syncSaveBtn();
+  if(SW.onColors)SW.onColors(colors.slice());
   $('undo').disabled=!hist.length;
   SW.setPalette(colors);
   renderMatches();
@@ -329,6 +384,8 @@ if(!Array.isArray(saved))saved=[];
 function store(){try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn();if(SW.onSavedChange)SW.onSavedChange(saved.slice())}
 /* account sync (assets/account.js) reads the list and swaps in the merged one after sign-in */
 SW.getSaved=function(){return saved.slice()};
+/* hooks for the full-screen view (assets/viewer.js) */
+SW.pal={isSaved:function(p){return isSaved(p)},toggleSave:function(p){var on=toggleSave(p);if(on)bumpSaved();renderSaved();return on},use:function(p){usePalette(p)}};
 SW.replaceSaved=function(list){saved=list.slice();try{localStorage.setItem('tinto-saved',JSON.stringify(saved))}catch(e){}SW.updateSaved();syncSaveBtn();renderSaved()};
 function syncSaveBtn(){var b=$('savePal'),on=isSaved({c:colors});b.setAttribute('aria-pressed',on);b.title=on?'Saved. Click to remove (S)':'Save (S)';b.setAttribute('aria-label',on?'Remove from saved':'Save palette')}
 function bumpSaved(){var b=$('savedBtn');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
@@ -351,11 +408,10 @@ function usePalette(p){setColors(p.c);toast('Applied '+p.n);if($('savedDlg').ope
 function card(p,i){
   var el=document.createElement('article');el.className='pal';el.style.animationDelay=(i%20)*30+'ms';
   var strip=document.createElement('div');strip.className='strip';
-  p.c.forEach(function(c){
+  p.c.forEach(function(c,ci){
     var b=document.createElement('button');b.type='button';b.style.background=c;b.style.color=onColor(c);
-    b.setAttribute('aria-label','Copy '+c);b.innerHTML='<span>'+c.slice(1)+'</span>';
-    /* confirm right where the click happened, then settle back */
-    b.onclick=function(){copy(c,'Copied '+c);var s=b.firstChild;s.textContent='Copied ✓';b.classList.add('copied');clearTimeout(b.t);b.t=setTimeout(function(){s.textContent=c.slice(1);b.classList.remove('copied')},1100)};
+    b.setAttribute('aria-label','View '+p.n+' full screen');b.innerHTML='<span>'+c.slice(1)+'</span>';
+    b.onclick=function(){SW.openView(p,el,ci)};
     strip.appendChild(b);
   });
   var meta=document.createElement('div');meta.className='meta';
@@ -658,5 +714,7 @@ if(SW.go==='export')openExport();
 })();
 </script>
 <script src="assets/account.js" defer></script>
+<script src="assets/viewer.js" defer></script>
+<script src="assets/brand.js" defer></script>
 </body>
 </html>

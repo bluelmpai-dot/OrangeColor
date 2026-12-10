@@ -459,8 +459,6 @@ function isSheet(d){return !isDrawer(d)&&window.matchMedia('(max-width: 640px)')
 /* dialogs slide in from the right edge; on phones they rise as bottom sheets, except .drawer ones */
 function isDrawer(d){return !!(d&&d.classList.contains('drawer'))||!window.matchMedia('(max-width: 640px)').matches}
 function pushBack(on){
-  var m=document.querySelector('main');if(!m)return;
-  if(on)m.style.transformOrigin='50% '+(window.scrollY+innerHeight/2)+'px';
   document.body.classList.toggle('dimmed',on);
 }
 SW.openDialog=function(d,trigger){
@@ -468,12 +466,16 @@ SW.openDialog=function(d,trigger){
   if(!d.open)d.showModal();
   d.style.transform='';
   pushBack(true);
-  if(reduceMotion.matches){d._anim=d.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
-  var sp=SW.springs.smooth,frames;
-  if(isDrawer(d))frames=[{transform:'translateX(100%)'},{transform:'translateX(0)'}];
-  else if(isSheet(d))frames=[{transform:'translateY(100%)'},{transform:'translateY(0)'}];
-  d._anim=d.animate(frames,{duration:sp.ms,easing:sp.easing});
   try{d.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out',pseudoElement:'::backdrop'})}catch(e){}
+  /* drawers always slide in from the right (a shorter, plain slide when reduced motion is on) */
+  if(isDrawer(d)){
+    var fast=reduceMotion.matches;
+    d._anim=d.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],fast?{duration:220,easing:'ease-out'}:{duration:420,easing:'cubic-bezier(.32,.72,0,1)'});
+    return;
+  }
+  if(reduceMotion.matches){d._anim=d.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
+  var sp=SW.springs.smooth;
+  d._anim=d.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:sp.ms,easing:sp.easing});
 };
 SW.closeDialog=function(d,fromY,velocity){
   if(!d.open||d._closing)return;
@@ -481,11 +483,11 @@ SW.closeDialog=function(d,fromY,velocity){
   function done(){d._closing=false;d.close();d.style.transform=''}
   if(d._anim)d._anim.cancel();
   try{d.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in',pseudoElement:'::backdrop',fill:'forwards'})}catch(e){}
-  if(reduceMotion.matches){d._anim=d.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});d._anim.onfinish=done;return}
   if(isDrawer(d)){
-    d._anim=d.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+    d._anim=d.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:reduceMotion.matches?180:260,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
     d._anim.onfinish=done;return;
   }
+  if(reduceMotion.matches){d._anim=d.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});d._anim.onfinish=done;return}
   if(isSheet(d)){
     /* continue at the finger's speed so there is no seam between the drag and the animation */
     var h=d.getBoundingClientRect().height;

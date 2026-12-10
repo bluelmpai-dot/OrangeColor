@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,syst
 @property --a4{syntax:'<color>';inherits:true;initial-value:#B9A4FF}
 :root{transition:--a0 1.2s ease,--a1 1.2s ease .06s,--a2 1.2s ease .12s,--a3 1.2s ease .18s,--a4 1.2s ease .24s}
 
-main{width:100%;max-width:2000px;margin:0 auto;padding:0 clamp(16px,2.2vw,32px) clamp(28px,5vw,48px);transition:transform var(--spring-smooth-dur) var(--spring-smooth),filter .3s ease}
+main{width:100%;max-width:2000px;margin:0 auto;padding:0 clamp(16px,2.2vw,32px) clamp(28px,5vw,48px)}
 
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -157,7 +157,6 @@ dialog::backdrop{background:rgba(10,10,10,.42)}
   dialog.sheet{margin:auto 0 0;width:100%!important;max-width:100%;max-height:92dvh;border-radius:var(--r-lg) var(--r-lg) 0 0!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom,0px)}
   dialog.sheet .grabber{display:block;touch-action:none;cursor:grab}
   dialog.sheet .dlg-head{touch-action:none}
-  body.dimmed main{filter:brightness(.94)}
 }
 
 /* sub-page header and palette bar */
@@ -188,7 +187,7 @@ html.vt-theme::view-transition-old(tinto-top){display:none}
 /* accessibility: gentler motion, solid materials and stronger edges when asked for */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;scroll-behavior:auto!important}
-  .reveal,.menu,.menu a,.toast,body.dimmed main{transform:none!important;filter:none!important}
+  .reveal,.menu,.menu a,.toast{transform:none!important;filter:none!important}
   .tc,.logo{transform:none!important;animation-name:none}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }

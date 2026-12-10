@@ -167,9 +167,15 @@ function paintIn(body){
   body.append(who,st,row,errorLine());
 }
 function openPanel(trigger){
-  paint();SW.openDialog($('accountDlg'),trigger);
-  if(view.state==='out'){var i=$('acEmail');if(i)setTimeout(function(){i.focus()},50)}
-  if(!client)loadClient().catch(showError);
+  var d=$('accountDlg');
+  paint();SW.openDialog(d,trigger);
+  /* wait for the slide to finish before focusing or loading the library, so neither stutters the motion */
+  var settle=d._anim&&d._anim.finished?d._anim.finished:Promise.resolve();
+  settle.catch(function(){}).then(function(){
+    if(!d.open)return;
+    if(view.state==='out'){var i=$('acEmail');if(i)i.focus({preventScroll:true})}
+    if(!client)loadClient().catch(showError);
+  });
 }
 function mountButton(){
   var theme=$('theme');if(!theme||$('accountBtn'))return;

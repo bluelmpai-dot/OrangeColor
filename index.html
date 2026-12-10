@@ -75,7 +75,7 @@ body{--toast-bottom:92px}
 @media (prefers-reduced-transparency:reduce){.dock{background:#4A4A4A;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (max-width:420px){.dock{left:12px;right:12px;width:auto;max-width:none;transform:none;justify-content:flex-start}@keyframes dockIn{from{opacity:0;transform:translateY(24px)}}body.dimmed .dock{transform:translateY(24px)}}
 @media (max-width:420px){.dock .cur{flex:1;width:auto}.dock .btn.primary .txt{display:none}.dock .btn.primary,.dock .btn.sq{padding:8px;width:36px;justify-content:center}.dock{justify-content:space-between}}
-@media (min-width:641px){body #savedDlg:modal{width:min(560px,92vw)}}#savedDlg .dlg-body{padding:12px 16px 20px}
+body #savedDlg:modal{width:min(560px,92vw)}#savedDlg .dlg-body{padding:12px 16px 20px}
 /* saved palettes: a compact library list, not a card grid */
 .lib{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
 .lib-row{display:grid;grid-template-columns:168px minmax(0,1fr) auto;align-items:center;gap:16px;padding:8px;border-radius:var(--r-md);animation:rise var(--spring-smooth-dur) var(--spring-smooth) both;transition:background .15s}
@@ -201,7 +201,7 @@ dialog.drawer .dlg-head{padding-top:20px}
   </div>
 </div></dialog>
 
-<dialog id="savedDlg" class="wide" aria-labelledby="svTitle"><div class="dlg">
+<dialog id="savedDlg" class="wide drawer" aria-labelledby="svTitle"><div class="dlg">
   <div class="dlg-head"><div class="saved-head"><h3 id="svTitle">Saved palettes</h3><small id="svCount"></small></div><button class="ic" type="button" data-close aria-label="Close"><i data-ico="close"></i></button></div>
   <div class="dlg-body"><ul class="lib" id="savedGrid"></ul></div>
 </div></dialog>
@@ -580,7 +580,6 @@ function renderIdeas(){
   if(!list.length)box.innerHTML='<p class="empty">No palettes match that. Try a color like blue or dark green, a mood like ocean or cozy, or a hex code like #E8553E.</p>';
   $('more').hidden=!canGen&&shown>=list.length;
   if(typeof syncDots==='function'&&$('cdots').children.length)syncDots();
-  setTimeout(autoMore,0);
 }
 TAGS.forEach(function(t){
   var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=t[0].toUpperCase()+t.slice(1);
@@ -594,20 +593,6 @@ $('more').onclick=function(){
   list.slice(before,shown).forEach(function(p,i){box.appendChild(card(p,i))});
   $('more').hidden=!canGen&&shown>=list.length;
 };
-/* keep loading as you scroll: when the end of the list comes within reach, add the next batch.
-   If the new batch still doesn't fill the screen, keep going until it does. */
-var nearEnd=false;
-function autoMore(){
-  if(!nearEnd||$('more').hidden||SW.scrollingTop)return;
-  $('more').onclick();
-  setTimeout(function(){if($('more').getBoundingClientRect().top<innerHeight+800)autoMore()},80);
-}
-if('IntersectionObserver' in window){
-  new IntersectionObserver(function(en){nearEnd=en[0].isIntersecting;autoMore()},{rootMargin:'0px 0px 800px 0px'}).observe(document.querySelector('.more-wrap'));
-  /* the observer only fires on enter/leave, so also check while scrolling near the end */
-  var ticking=false;
-  window.addEventListener('scroll',function(){if(ticking)return;ticking=true;setTimeout(function(){ticking=false;nearEnd=$('more').getBoundingClientRect().top<innerHeight+800;autoMore()},100)},{passive:true});
-}
 $('q').oninput=function(){clearTimeout($('q').t);$('q').t=setTimeout(function(){query=$('q').value;shown=20;renderIdeas()},0)};
 DOTS.forEach(function(k){
   var b=document.createElement('button');b.type='button';b.className='cdot';b.style.background=FAM[k].rep;b.title=k[0].toUpperCase()+k.slice(1);b.setAttribute('aria-label','Palettes with '+k);b.setAttribute('aria-pressed','false');b.setAttribute('data-k',k);
